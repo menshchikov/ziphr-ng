@@ -6,7 +6,7 @@ import {
 } from '@ngrx/effects';
 import {
   init,
-  setData
+  setState
 } from "./dashboard.actions";
 import {
   Collection,
@@ -51,7 +51,7 @@ export class DashboardEffects {
         this.dataService.getPhotos(),
       ]).pipe(
         map(([postsCollection, albumsCollection, photosCollection]: [Collection<Post>, Collection<Album>, Collection<Photo>]) => {
-          const result = <DashboardState>({
+          const newState = <DashboardState>({
             ...initialState,
             photosCount: photosCollection.items.length,
             albumsCount: albumsCollection.items.length,
@@ -59,11 +59,11 @@ export class DashboardEffects {
             latestPosts: postsCollection.items.slice(postsCollection.count - 5),
             latestPhotos: photosCollection.items.slice(photosCollection.count - 5),
           });
-          return setData({ data: result });
+          return setState({ state: newState });
         }),
         catchError(err => {
           const state = { ...initialState, error: new Error(err) };
-          return of(setData({ data: state }));
+          return of(setState({ state: state }));
         })
       )
     })

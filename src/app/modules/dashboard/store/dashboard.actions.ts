@@ -1,5 +1,4 @@
 import {
-  ActionCreator,
   createAction,
   props
 } from '@ngrx/store';
@@ -9,7 +8,7 @@ export const init = createAction(
   '[Dashboard] init',
 );
 
-export const setData = createAction(
+export const setState = createAction(
   '[Dashboard] setData',
-  props<{ data: DashboardState }>()
+  props<{ state: DashboardState }>()
 );

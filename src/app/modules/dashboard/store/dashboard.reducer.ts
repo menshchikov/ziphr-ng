@@ -1,9 +1,9 @@
-import { Action, createReducer, on } from '@ngrx/store';
+import { createReducer, on } from '@ngrx/store';
 import { Post } from "../../../model/post";
 import { Photo } from "../../../model/photo";
 import {
   init,
-  setData
+  setState
 } from "./dashboard.actions";
 
 
@@ -16,7 +16,7 @@ export interface DashboardState {
   photosCount: number;
   latestPosts: Post[];
   latestPhotos: Photo[];
-  error: Error;
+  error?: Error;
 }
 
 export const initialState: DashboardState = {
@@ -31,13 +31,13 @@ export const initialState: DashboardState = {
 
 export const dashboardReducer = createReducer(
   initialState,
-  on(init,(state ) => ({
+  on(init,(state ): DashboardState => ({
     ...state,
     isLoading: true,
     error: undefined,
   })),
-  on(setData, (state, { data }) => ({
-    ...data,
+  on(setState, (state, { state: newState }): DashboardState => ({
+    ...newState,
     isLoading: false
   }))
 );
