@@ -56,8 +56,8 @@ export class DashboardEffects {
             photosCount: photosCollection.items.length,
             albumsCount: albumsCollection.items.length,
             postsCount: postsCollection.items.length,
-            latestPosts: postsCollection.items.slice(postsCollection.count - 5),
-            latestPhotos: photosCollection.items.slice(photosCollection.count - 5),
+            latestPosts: postsCollection.items.slice(postsCollection.count - 5).reverse(),
+            latestPhotos: photosCollection.items.slice(photosCollection.count - 5).reverse(),
           });
           return setState({ state: newState });
         }),

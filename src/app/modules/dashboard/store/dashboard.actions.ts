@@ -9,6 +9,6 @@ export const init = createAction(
 );
 
 export const setState = createAction(
-  '[Dashboard] setData',
+  '[Dashboard] setState',
   props<{ state: DashboardState }>()
 );
