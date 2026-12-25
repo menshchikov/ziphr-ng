@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import {
   User,
 } from "../../../../model/user";
@@ -8,8 +8,7 @@ import {
 } from "../../../../model/album";
 import { Post } from "../../../../model/post";
 import {
-  DataService,
-  GetCollectionParams
+  DataService
 } from "../../../../services/data.service";
 import {
   catchError,
@@ -19,6 +18,7 @@ import {
   take
 } from "rxjs";
 import { HttpErrorResponse } from "@angular/common/http";
+import {GetCollectionParams} from "../../../../model/getCollectionFilter";
 
 @Component({
   selector: 'app-user',
@@ -33,11 +33,8 @@ export class UserComponent implements OnInit {
   posts: Post[] = [];
   error: HttpErrorResponse;
 
-  constructor(
-    private activatedRoute: ActivatedRoute,
-    private dataService: DataService
-  ) {
-  }
+    private readonly activatedRoute = inject(ActivatedRoute);
+    private readonly dataService = inject(DataService);
 
   ngOnInit(): void {
     this.isLoading = true;

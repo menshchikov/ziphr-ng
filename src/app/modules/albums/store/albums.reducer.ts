@@ -1,4 +1,4 @@
-import {  createReducer, on } from '@ngrx/store';
+import {createReducer, on} from '@ngrx/store';
 import {
   init,
   initStateFromQueryParams,
@@ -7,15 +7,11 @@ import {
   setAlbumsWithPhotos,
   getAlbumsWithPhotos,
 } from "./albums.actions";
-import {
-  AlbumWithPhotos
-} from "../../../model/album";
-import {
-  GetCollectionFilter,
-  PAGE_SIZE
-} from "../../../services/data.service";
+import {AlbumWithPhotos} from "../../../model/album";
+import {GetCollectionFilter} from "../../../model/getCollectionFilter";
 
 export const albumsFeatureKey = 'albums';
+export const ALBUMS_PAGE_SIZE = 5;
 
 export interface AlbumsState {
   isLoading: boolean;
@@ -28,7 +24,7 @@ export interface AlbumsState {
 
 export const initialState: AlbumsState = {
   albumsWithPhotos: [],
-  filter: { fieldName: "userId", expression: '', operator: 'eq' },
+  filter: {fieldName: "userId", expression: '', operator: 'eq'},
   isLoading: false,
   pageNumber: 0,
   error: undefined,
@@ -37,34 +33,34 @@ export const initialState: AlbumsState = {
 
 export const albumsReducer = createReducer(
   initialState,
-  on(init,(state ) => ({
+  on(init, (state): AlbumsState => ({
     ...state,
     isLoading: true,
     error: undefined,
   })),
-  on(setFilter, (state, action) => ({
+  on(setFilter, (state, action): AlbumsState => ({
     ...state,
     filter: action.filter,
     pageNumber: 0,
   })),
-  on(setPageNum, (state, { pageNum}) => ({
+  on(setPageNum, (state, {pageNum}): AlbumsState => ({
     ...state,
     pageNumber: pageNum,
   })),
-  on(getAlbumsWithPhotos, (state, action) => ({
+  on(getAlbumsWithPhotos, (state, action): AlbumsState => ({
     ...state,
     albumsWithPhotos: [],
     error: undefined,
     isLoading: true,
   })),
-  on(setAlbumsWithPhotos, (state, action) => ({
+  on(setAlbumsWithPhotos, (state, action): AlbumsState => ({
     ...state,
     albumsWithPhotos: action.collection.items,
     error: action.error,
-    totalPages: Math.ceil(action.collection.count / PAGE_SIZE),
+    totalPages: Math.ceil(action.collection.count / ALBUMS_PAGE_SIZE),
     isLoading: false,
   })),
-  on(initStateFromQueryParams, (state, action) => ({
+  on(initStateFromQueryParams, (state, action): AlbumsState => ({
     ...state,
     filter: action.getCollectionParams?.filters[0],
     pageNumber: action.getCollectionParams.pageNumber,

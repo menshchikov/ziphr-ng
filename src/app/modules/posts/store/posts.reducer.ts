@@ -11,12 +11,10 @@ import {
   setPageNum,
   setPosts,
 } from "./posts.actions";
-import {
-  GetCollectionFilter,
-  PAGE_SIZE
-} from "../../../services/data.service";
+import {GetCollectionFilter} from "../../../model/getCollectionFilter";
 
 export const postsFeatureKey = 'posts';
+export const POSTS_PAGE_SIZE = 5;
 
 export interface PostsState {
   isLoading: boolean;
@@ -30,7 +28,7 @@ export interface PostsState {
 export const initialState: PostsState = {
   posts: [],
   filter: { fieldName: "userId", expression: '', operator: 'eq' },
-  isLoading: false,
+  isLoading: true,
   pageNumber: 0,
   error: undefined,
   totalPages: 0,
@@ -38,34 +36,34 @@ export const initialState: PostsState = {
 
 export const postsReducer = createReducer(
   initialState,
-  on(init, (state) => ({
+  on(init, (state): PostsState => ({
     ...state,
     isLoading: true,
     error: undefined,
   })),
-  on(setFilter, (state, action) => ({
+  on(setFilter, (state, action): PostsState => ({
     ...state,
     filter: action.filter,
     pageNumber: 0,
   })),
-  on(setPageNum, (state, { pageNum }) => ({
+  on(setPageNum, (state, { pageNum }): PostsState => ({
     ...state,
     pageNumber: pageNum,
   })),
-  on(getPosts, (state, action) => ({
+  on(getPosts, (state, action): PostsState => ({
     ...state,
     posts: [],
     error: undefined,
     isLoading: true,
   })),
-  on(setPosts, (state, { postsCollection, error }) => ({
+  on(setPosts, (state, { postsCollection, error }): PostsState => ({
     ...state,
     posts: postsCollection.items,
     error: error,
-    totalPages: Math.ceil(postsCollection.count / PAGE_SIZE),
+    totalPages: Math.ceil(postsCollection.count / POSTS_PAGE_SIZE),
     isLoading: false,
   })),
-  on(initStateFromQueryParams, (state, action) => ({
+  on(initStateFromQueryParams, (state, action): PostsState => ({
     ...state,
     filter: action.getCollectionParams.filters[0],
     pageNumber: action.getCollectionParams.pageNumber,

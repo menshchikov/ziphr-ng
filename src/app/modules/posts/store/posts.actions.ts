@@ -5,10 +5,9 @@ import {
 } from '@ngrx/store';
 import { Post } from "../../../model/post";
 import {
-  Collection,
-  GetCollectionFilter,
-  GetCollectionParams
+  Collection
 } from "../../../services/data.service";
+import {GetCollectionFilter, GetCollectionParams} from "../../../model/getCollectionFilter";
 
 export const init = createAction(
   '[Posts] init',

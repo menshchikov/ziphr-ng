@@ -1,4 +1,4 @@
-import {Injectable} from '@angular/core';
+import {Injectable, inject} from '@angular/core';
 import {HttpClient} from "@angular/common/http";
 import {combineLatest, delay, map, Observable} from "rxjs";
 import {Album, AlbumWithPhotos} from "../model/album";
@@ -18,10 +18,7 @@ export interface Collection<T> {
 })
 export class DataService {
 
-  constructor(
-    private httpClient: HttpClient
-  ) {
-  }
+  private readonly httpClient = inject(HttpClient);
 
   parseCollectionParamsToQueryParams(params: GetCollectionParams): Params {
     return FilterHelper.toQueryParams(params);
@@ -35,7 +32,7 @@ export class DataService {
     const url = 'https://jsonplaceholder.typicode.com/posts/';
     return this.httpClient.get<Post[]>(url).pipe(
       delay(500),
-      map(posts => {
+      map((posts:Post[]) => {
         return this.filterAndSliceCollection(posts, params);
       })
     );
@@ -52,29 +49,29 @@ export class DataService {
     const url = 'https://jsonplaceholder.typicode.com/albums/';
     return this.httpClient.get<Album[]>(url).pipe(
       delay(500),
-      map(albums => {
+      map((albums:Album[]) => {
         return this.filterAndSliceCollection(albums, params);
       })
     );
   }
 
   getAlbumsWithPhotos(params?: GetCollectionParams): Observable<Collection<AlbumWithPhotos>> {
-    const url = 'https://jsonplaceholder.typicode.com/albums/';
+    // const url = 'https://jsonplaceholder.typicode.com/albums/';
     return combineLatest([
-      this.httpClient.get<Album[]>(url),
+      this.getAlbums(params),
       this.getPhotos()
     ])
       .pipe(
         delay(500),
-        map(([albums, photosCollection]) => {
-          const albumsCollection = this.filterAndSliceCollection(albums, params);
+        map(([albumsCollection, photosCollection]:[Collection<Album>,Collection<Photo>]) => {
+          const collection:Collection<Album> = this.filterAndSliceCollection(albumsCollection.items, params);
           return {
-            count: albumsCollection.count,
-            items: albumsCollection.items.map(a => {
-              return <AlbumWithPhotos>{
+            count: collection.count,
+            items: collection.items.map((a:Album) => {
+              return {
                 ...a,
-                photos: photosCollection.items.filter(p => p.albumId === a.id).slice(0, 4) // todo move to params
-              };
+                photos: photosCollection ? photosCollection.items.filter((p:Photo) => p.albumId === a.id).slice(0, 4): [] // todo move to params
+              } as AlbumWithPhotos;
             })
           };
         })
@@ -90,7 +87,7 @@ export class DataService {
     const url = 'https://jsonplaceholder.typicode.com/photos/';
     return this.httpClient.get<Photo[]>(url).pipe(
       delay(500),
-      map(photos => {
+      map((photos:Photo[]) => {
         return this.filterAndSliceCollection(photos, params);
       })
     );
@@ -106,7 +103,7 @@ export class DataService {
   getLastPhotos(number: number) {
     const url = 'https://jsonplaceholder.typicode.com/photos/';
     return this.httpClient.get<Photo[]>(url).pipe(
-      map((photos) => {
+      map((photos: Photo[]) => {
         photos.slice(photos.length - number)
       })
     );
@@ -144,7 +141,7 @@ export class DataService {
       const start = params.pageSize * params.pageNumber;
       result = result.slice(start, (start + params.pageSize));
     }
-    return { items: result, count };
+    return {items: result, count};
   }
 
 

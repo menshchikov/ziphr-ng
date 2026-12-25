@@ -4,13 +4,12 @@ import {
   props
 } from '@ngrx/store';
 import {
-  Collection,
-  GetCollectionFilter,
-  GetCollectionParams
+  Collection
 } from "../../../services/data.service";
 import {
   AlbumWithPhotos
 } from "../../../model/album";
+import {GetCollectionFilter, GetCollectionParams} from "../../../model/getCollectionFilter";
 
 export const init = createAction(
   '[Albums] init',

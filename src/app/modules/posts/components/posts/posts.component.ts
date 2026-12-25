@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit
+  OnInit, inject
 } from '@angular/core';
 import {
   Store
@@ -19,10 +19,10 @@ import {
   selectPostsTotalPages
 } from "../../store/posts.selectors";
 import {
-  map,
   tap
 } from "rxjs";
-import { GetCollectionFilter } from "../../../../services/data.service";
+
+import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
 
 @Component({
   selector: 'app-posts',
@@ -31,6 +31,7 @@ import { GetCollectionFilter } from "../../../../services/data.service";
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PostsComponent implements OnInit {
+  private readonly store$ = inject(Store);
   isLoading$ = this.store$.select(selectPostsIsLoading);
   posts$ = this.store$.select(selectPostsPosts);
   filter$ = this.store$.select(selectPostsFilter).pipe(tap(filter => this.filter = filter));
@@ -38,28 +39,23 @@ export class PostsComponent implements OnInit {
   pages$ = this.store$.select(selectPostsTotalPages);
   private filter: GetCollectionFilter;
 
-  constructor(
-    private store$: Store,
-  ) { }
-
-
   ngOnInit(): void {
     this.store$.dispatch(init());
   }
 
   setFilterField(fieldName: string, operator: 'eq' | 'ct') {
-    const filter = { ...this.filter, fieldName, operator };
-    this.store$.dispatch(setFilter({ filter }));
+    const filter = {...this.filter, fieldName, operator};
+    this.store$.dispatch(setFilter({filter}));
   }
 
   setFilterExpression($event: Event) {
     const target = ($event.currentTarget) as HTMLInputElement;
     const expression = target.value;
-    const filter = { ...this.filter, expression };
-    this.store$.dispatch(setFilter({ filter }));
+    const filter = {...this.filter, expression};
+    this.store$.dispatch(setFilter({filter}));
   }
 
   pageChanged($event: number) {
-    this.store$.dispatch(setPageNum({ pageNum: $event }));
+    this.store$.dispatch(setPageNum({pageNum: $event}));
   }
 }

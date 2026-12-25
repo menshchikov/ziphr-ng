@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable, inject} from '@angular/core';
 import {
   Actions,
   createEffect,
@@ -16,8 +16,6 @@ import {
 } from "./albums.actions";
 import {
   DataService,
-  GetCollectionParams,
-  PAGE_SIZE,
 } from "../../../services/data.service";
 import {
   catchError,
@@ -31,22 +29,16 @@ import {
   ActivatedRoute,
   Router
 } from "@angular/router";
-import {
-  Store
-} from "@ngrx/store";
-import { initialState } from "./albums.reducer";
+import {ALBUMS_PAGE_SIZE, initialState} from "./albums.reducer";
+import {GetCollectionParams} from "../../../model/getCollectionFilter";
 
 @Injectable()
 export class AlbumsEffects {
 
-  constructor(
-    private actions$: Actions,
-    private dataService: DataService,
-    private activatedRoute: ActivatedRoute,
-    private router: Router,
-    private store$: Store,
-  ) {
-  }
+  private readonly actions$ = inject(Actions);
+  private readonly dataService = inject(DataService);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   $init = createEffect(() => {
     return this.actions$.pipe(
@@ -54,18 +46,18 @@ export class AlbumsEffects {
       switchMap((action) => {
         const params = this.activatedRoute.snapshot.queryParams
         const getCollectionParams = this.dataService.parseQueryParamsToCollectionParams(params);
-        if(!getCollectionParams?.filters?.length) {
+        if (!getCollectionParams?.filters?.length) {
           getCollectionParams.filters = [initialState.filter];
         }
         return [
-            initStateFromQueryParams({ getCollectionParams }),
-            getAlbumsWithPhotos({ getCollectionParams })
-          ];
+          initStateFromQueryParams({getCollectionParams}),
+          getAlbumsWithPhotos({getCollectionParams})
+        ];
       })
     );
   });
 
-  $getAlbums = createEffect(() =>{
+  $getAlbums = createEffect(() => {
     return this.actions$.pipe(
       ofType(getAlbumsWithPhotos.type),
       tap((action: GetAlbumsType) => {
@@ -82,8 +74,8 @@ export class AlbumsEffects {
       }),
       switchMap(({getCollectionParams}) => {
         return this.dataService.getAlbumsWithPhotos(getCollectionParams).pipe(
-          map((collection) => setAlbumsWithPhotos({ collection, error: undefined })),
-          catchError(err => of(setAlbumsWithPhotos({ collection: undefined, error: err })))
+          map((collection) => setAlbumsWithPhotos({collection, error: undefined})),
+          catchError(err => of(setAlbumsWithPhotos({collection: undefined, error: err})))
         )
       })
     )
@@ -95,11 +87,11 @@ export class AlbumsEffects {
       debounceTime(400),
       map((action: SetFilterType) => {
         const getCollectionParams: GetCollectionParams = {
-          pageSize: PAGE_SIZE,
+          pageSize: ALBUMS_PAGE_SIZE,
           pageNumber: 0,
           filters: [action.filter]
         }
-        return getAlbumsWithPhotos({ getCollectionParams });
+        return getAlbumsWithPhotos({getCollectionParams});
       })
     );
   });
@@ -107,9 +99,9 @@ export class AlbumsEffects {
   $setPageNum = createEffect(() => {
     return this.actions$.pipe(
       ofType(setPageNum.type),
-      map(({ pageNum }) => {
+      map(({pageNum}) => {
         const params = this.activatedRoute.snapshot.queryParams;
-        const getCollectionParams= this.dataService.parseQueryParamsToCollectionParams(params);
+        const getCollectionParams = this.dataService.parseQueryParamsToCollectionParams(params);
         getCollectionParams.pageNumber = pageNum;
         return getAlbumsWithPhotos({getCollectionParams})
       })

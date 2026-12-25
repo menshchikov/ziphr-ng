@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import {
   Actions,
   createEffect,
@@ -16,8 +16,6 @@ import {
 } from "./posts.actions";
 import {
   DataService,
-  GetCollectionParams,
-  PAGE_SIZE,
 } from "../../../services/data.service";
 import {
   catchError,
@@ -35,18 +33,16 @@ import {
   Store
 } from "@ngrx/store";
 import { initialState } from "../../albums/store/albums.reducer";
+import {GetCollectionParams} from "../../../model/getCollectionFilter";
+import {POSTS_PAGE_SIZE} from "./posts.reducer";
 
 @Injectable()
 export class PostsEffects {
 
-  constructor(
-    private actions$: Actions,
-    private dataService: DataService,
-    private activatedRoute: ActivatedRoute,
-    private router: Router,
-    private store$: Store,
-  ) {
-  }
+    private readonly actions$= inject(Actions);
+    private readonly dataService= inject(DataService);
+    private readonly activatedRoute= inject(ActivatedRoute);
+    private readonly router= inject(Router);
 
   $init = createEffect(() => {
     return this.actions$.pipe(
@@ -95,7 +91,7 @@ export class PostsEffects {
       debounceTime(400),
       map((action: SetFilterType) => {
         const getCollectionParams: GetCollectionParams = {
-          pageSize: PAGE_SIZE,
+          pageSize: POSTS_PAGE_SIZE,
           pageNumber: 0,
           filters: [action.filter]
         }

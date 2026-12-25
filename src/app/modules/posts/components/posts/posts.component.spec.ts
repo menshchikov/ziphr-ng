@@ -21,11 +21,11 @@ import {
   selectPostsTotalPages
 } from "../../store/posts.selectors";
 import { PostsState } from "../../store/posts.reducer";
-import { GetCollectionFilter } from "../../../../services/data.service";
 import { Post } from "../../../../model/post";
 import { UtilsModule } from "../../../utils/utils.module";
 import { POSTS_MOCK } from "../../../../mocks/posts.mock";
 import { RouterTestingModule } from "@angular/router/testing";
+import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
 
 describe('PostsComponent', () => {
   let component: PostsComponent;

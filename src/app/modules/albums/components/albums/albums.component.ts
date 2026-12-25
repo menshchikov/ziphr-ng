@@ -1,8 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import {
-  Photo,
-} from "../../../../model/photo";
-import { Store } from "@ngrx/store";
+import {Component, OnInit, inject} from '@angular/core';
+import {Store} from "@ngrx/store";
 import {
   selectAlbumsAlbumsWithPhotos,
   selectAlbumsFilter,
@@ -15,11 +12,9 @@ import {
   setFilter,
   setPageNum
 } from "../../store/albums.actions";
-import {
-  map,
-  tap
-} from "rxjs";
-import { GetCollectionFilter } from "../../../../services/data.service";
+import {tap} from "rxjs";
+
+import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
 
 @Component({
   selector: 'app-albums',
@@ -27,6 +22,7 @@ import { GetCollectionFilter } from "../../../../services/data.service";
   styleUrls: ['./albums.component.scss']
 })
 export class AlbumsComponent implements OnInit {
+  private readonly store$ = inject(Store);
   filter$ = this.store$.select(selectAlbumsFilter).pipe(tap(filter => this.filter = filter));
   albums$ = this.store$.select(selectAlbumsAlbumsWithPhotos);
   isLoading$ = this.store$.select(selectAlbumsIsLoading);
@@ -34,27 +30,23 @@ export class AlbumsComponent implements OnInit {
   pages$ = this.store$.select(selectAlbumsTotalPages);
   private filter: GetCollectionFilter;
 
-  constructor(
-    private store$: Store,
-  ) { }
-
   ngOnInit(): void {
     this.store$.dispatch(init());
   }
 
-  setFilterField(filterField: string, operator: 'eq'|'ct') {
-    const filter: GetCollectionFilter = { ...this.filter, fieldName: filterField, operator };
-    this.store$.dispatch(setFilter({ filter }));
+  setFilterField(filterField: string, operator: 'eq' | 'ct') {
+    const filter: GetCollectionFilter = {...this.filter, fieldName: filterField, operator};
+    this.store$.dispatch(setFilter({filter}));
   }
 
   setFilterExpression($event: Event) {
     const target = ($event.currentTarget) as HTMLInputElement;
     const expression = target.value;
-    const filter: GetCollectionFilter = { ...this.filter, expression};
-    this.store$.dispatch(setFilter({ filter }));
+    const filter: GetCollectionFilter = {...this.filter, expression};
+    this.store$.dispatch(setFilter({filter}));
   }
 
   changePage($event: number) {
-    this.store$.dispatch(setPageNum({ pageNum: $event }));
+    this.store$.dispatch(setPageNum({pageNum: $event}));
   }
 }

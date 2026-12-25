@@ -1,11 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit
+  OnInit, inject
 } from '@angular/core';
-import {
-  GetCollectionFilter,
-} from "../../../../services/data.service";
 import {
   tap,
 } from "rxjs";
@@ -25,6 +22,7 @@ import {
   selectAlbumPhotosFilter,
   selectAlbumTotalPages
 } from "../../store/album.selectors";
+import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
 
 @Component({
   selector: 'app-album',
@@ -33,6 +31,7 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AlbumComponent implements OnInit {
+  private readonly store$= inject(Store);
   private photosFilter: GetCollectionFilter;
   pageNum$ = this.store$.select(selectAlbumPageNumber);
   pagesTotalCount$ = this.store$.select(selectAlbumTotalPages);
@@ -43,11 +42,6 @@ export class AlbumComponent implements OnInit {
   filter$ = this.store$.select(selectAlbumPhotosFilter).pipe(tap(filter => this.photosFilter = filter));
   isLoading$ = this.store$.select(selectAlbumIsLoading);
   albumId$ = this.store$.select(selectAlbumAlbumId);
-
-  constructor(
-    private store$: Store,
-  ) {
-  }
 
   ngOnInit(): void {
     this.store$.dispatch(init());
