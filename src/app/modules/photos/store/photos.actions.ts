@@ -4,11 +4,10 @@ import {
   props
 } from '@ngrx/store';
 import {
-  Collection,
-  GetCollectionFilter,
-  GetCollectionParams
+  Collection
 } from "../../../services/data.service";
 import { Photo } from "../../../model/photo";
+import {GetCollectionFilter, GetCollectionParams} from "../../../model/getCollectionFilter";
 
 export const init = createAction(
   '[Photos] init'
@@ -17,6 +16,11 @@ export const init = createAction(
 export const getPhotos = createAction(
   '[Photos] getPhotos',
   props<{ getCollectionParams: GetCollectionParams }>()
+);
+
+export const setError = createAction(
+  '[Photos] setError',
+  props<{ error: Error }>()
 );
 
 export const initStateFromQueryParams = createAction(

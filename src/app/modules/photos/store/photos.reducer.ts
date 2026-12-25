@@ -1,21 +1,22 @@
 import { createReducer, on } from '@ngrx/store';
 import * as PhotosActions from './photos.actions';
 import { Photo } from "../../../model/photo";
-import { GetCollectionFilter } from "../../../services/data.service";
+
+import {GetCollectionFilter} from "../../../model/getCollectionFilter";
 
 export const photosFeatureKey = 'photos';
 export const PHOTOS_PAGE_SIZE = 8;
 
-export interface State {
- photos: Photo[];
- isLoading: boolean;
+export interface PhotosState {
+  photos: Photo[];
+  isLoading: boolean;
   filter: GetCollectionFilter;
   pageNumber: number;
   totalCount: number;
-  error: Error;
+  error?: Error;
 }
 
-export const initialState: State = {
+export const initialState: PhotosState = {
   photos: [],
   isLoading: false,
   filter: {fieldName:'albumId', expression: '', operator: 'eq'},
@@ -27,8 +28,8 @@ export const initialState: State = {
 export const reducer = createReducer(
   initialState,
 
-  on(PhotosActions.init, (state): State => state),
-  on(PhotosActions.getPhotos, (state, action): State => {
+  on(PhotosActions.init, (state): PhotosState => state),
+  on(PhotosActions.getPhotos, (state, action): PhotosState => {
     return {
       ...state,
       isLoading: true,
@@ -36,7 +37,7 @@ export const reducer = createReducer(
       error: undefined,
     }
   }),
-  on(PhotosActions.initStateFromQueryParams, (state, action): State => {
+  on(PhotosActions.initStateFromQueryParams, (state, action): PhotosState => {
     return {
       ...state,
       filter: action.getCollectionParams.filters[0],
@@ -49,17 +50,23 @@ export const reducer = createReducer(
       isLoading: false,
       photos: action.photosCollection?.items || [],
       totalCount: action.photosCollection ? Math.ceil(action.photosCollection.count / PHOTOS_PAGE_SIZE) : 0,
+    }
+  }),
+  on(PhotosActions.setError, (state, action): PhotosState => {
+    return {
+      ...state,
+      isLoading: false,
       error: action.error,
     }
   }),
-  on(PhotosActions.setFilter, (state, action): State => {
+  on(PhotosActions.setFilter, (state, action): PhotosState => {
     return {
       ...state,
       filter: action.filter,
       pageNumber: 0,
     }
   }),
-  on(PhotosActions.setPageNum, (state, action): State => {
+  on(PhotosActions.setPageNum, (state, action): PhotosState => {
     return {
       ...state,
       pageNumber: action.pageNum,

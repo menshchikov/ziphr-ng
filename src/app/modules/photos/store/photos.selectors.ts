@@ -1,7 +1,7 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import * as fromPhotos from './photos.reducer';
 
-export const selectPhotosState = createFeatureSelector<fromPhotos.State>(
+export const selectPhotosState = createFeatureSelector<fromPhotos.PhotosState>(
   fromPhotos.photosFeatureKey
 );
 
@@ -25,3 +25,4 @@ export const selectPhotosTotalCount = createSelector(
   selectPhotosState,
   state => state.totalCount
 );
+export const selectPhotosError = createSelector(selectPhotosState, state => state.error)

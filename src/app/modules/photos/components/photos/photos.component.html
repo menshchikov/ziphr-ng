@@ -8,7 +8,7 @@
 
   <h1>Photos</h1>
 
-  <div class="btn-group me-3" *ngIf="(filter$|async) as filter">
+  <div class="btn-group me-3" *ngIf="filter() as filter">
     <input type="text" class="form-control" aria-label="Text input with dropdown button"
            (input)="setFilterExpression($event)"
            [value]="filter.expression">
@@ -22,11 +22,13 @@
     </div>
   </div>
 
-  <div *ngIf="(photos$|async) && (isLoading$|async) === false" >
+  <div *ngIf="photos() && isLoading() === false" >
     <div class="row">
-      <div *ngFor="let photo of (photos$|async)" class="col-sm-12 col-md-3 col-xxl-2 py-1">
+      <div *ngFor="let photo of photos()" class="col-sm-12 col-md-3 col-xxl-2 py-1">
         <div>
-          <img [src]="photo.url" class="img-thumbnail">
+          <a [routerLink]="photo.id.toString(10)">
+            <img [src]="photo.thumbnailUrl" class="img-thumbnail" alt="image">
+          </a>
           <div class="bg-light text-truncate"><a [routerLink]="photo.id.toString(10)"> {{photo.title}}</a></div>
           <div class="bg-light"><a [routerLink]="'/albums/'+photo.albumId">View Album</a></div>
         </div>
@@ -34,15 +36,17 @@
       </div>
     </div>
 
-    <app-paginator [currentPageNum]="(currentPageNum$|async)" [totalCount]="(totalCount$|async)"
+    <app-paginator [currentPageNum]="currentPageNum()" [totalCount]="totalCount()"
                    (pageChanged)="pageChange($event)"></app-paginator>
 
   </div>
 
   <div>
-    <div *ngIf="(isLoading$|async) === true" class="spinner-border my-2" role="status">
+    <div *ngIf="isLoading() === true" class="spinner-border my-2" role="status">
       <span class="visually-hidden">Loading...</span>
     </div>
   </div>
+
+  <app-error-msg *ngIf="error()" [error]="error()"></app-error-msg>
 
 </div>

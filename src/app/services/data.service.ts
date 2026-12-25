@@ -1,37 +1,12 @@
-import { Injectable } from '@angular/core';
-import { HttpClient } from "@angular/common/http";
-import {
-  combineLatest,
-  delay,
-  map,
-  Observable
-} from "rxjs";
-import {
-  Album,
-  AlbumWithPhotos
-} from "../model/album";
-import { Post } from "../model/post";
-import { Photo } from "../model/photo";
-import { User } from "../model/user";
-import { Params } from "@angular/router";
-
-export const PAGE_SIZE = 5;
-export const PAGE_SIZE_PARAM = 'pageSize';
-export const PAGE_NUM_PARAM = 'pageNum';
-
-export interface GetCollectionFilter {
-  fieldName: string;
-  expression: string;
-  operator: 'ct' | 'eq';
-}
-
-export interface GetCollectionParams {
-  // sortField?: string;
-  // isAscending?: boolean;
-  pageSize?: number;
-  pageNumber?: number
-  filters?: GetCollectionFilter[]
-}
+import {Injectable} from '@angular/core';
+import {HttpClient} from "@angular/common/http";
+import {combineLatest, delay, map, Observable} from "rxjs";
+import {Album, AlbumWithPhotos} from "../model/album";
+import {Post} from "../model/post";
+import {Photo} from "../model/photo";
+import {User} from "../model/user";
+import {Params} from "@angular/router";
+import {FilterHelper, GetCollectionParams} from "../model/getCollectionFilter";
 
 export interface Collection<T> {
   items: T[];
@@ -49,40 +24,11 @@ export class DataService {
   }
 
   parseCollectionParamsToQueryParams(params: GetCollectionParams): Params {
-    const result: Params = {};
-    result[PAGE_SIZE_PARAM] = params.pageSize;
-    result[PAGE_NUM_PARAM] = params.pageNumber;
-    params?.filters?.forEach((f, index) => {
-      result['filterField' + index] = f.fieldName;
-      result['filterValue' + index] = f.expression;
-      result['filterOperator' + index] = f.operator;
-    });
-    return result;
+    return FilterHelper.toQueryParams(params);
   }
 
   parseQueryParamsToCollectionParams(params: Params = {}): GetCollectionParams {
-    const result: GetCollectionParams = {
-      pageSize: params[PAGE_SIZE_PARAM]? parseInt(params[PAGE_SIZE_PARAM]) : PAGE_SIZE,
-      pageNumber: params[PAGE_NUM_PARAM] ? parseInt(params[PAGE_NUM_PARAM]) : 0,
-      filters: this.parseQueryParamsFilters(params),
-    };
-    return result;
-  }
-
-  private parseQueryParamsFilters(params: Params): GetCollectionFilter[] {
-    const result: GetCollectionFilter[] = [];
-    let index = 0;
-    let key = 'filterField0';
-    while (params[key]) {
-      result.push({
-        fieldName: params[key],
-        expression: params['filterValue' + index],
-        operator: params['filterOperator' + index]
-      });
-      index += 1;
-      key = 'filterField' + index;
-    }
-    return result;
+    return FilterHelper.parseQueryParams(params);
   }
 
   getPosts(params?: GetCollectionParams): Observable<Collection<Post>> {
@@ -122,7 +68,7 @@ export class DataService {
         delay(500),
         map(([albums, photosCollection]) => {
           const albumsCollection = this.filterAndSliceCollection(albums, params);
-          const albumsWithPhotosCollection = {
+          return {
             count: albumsCollection.count,
             items: albumsCollection.items.map(a => {
               return <AlbumWithPhotos>{
@@ -131,7 +77,6 @@ export class DataService {
               };
             })
           };
-          return albumsWithPhotosCollection;
         })
       );
   }
