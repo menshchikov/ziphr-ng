@@ -10,6 +10,7 @@ import {
   setFilter,
   setPageNum,
   setPosts,
+  setError
 } from "./posts.actions";
 import {GetCollectionFilter} from "../../../model/getCollectionFilter";
 
@@ -21,7 +22,7 @@ export interface PostsState {
   posts: Post[];
   pageNumber: number;
   filter: GetCollectionFilter;
-  error: Error;
+  error?: Error;
   totalPages: number;
 }
 
@@ -38,8 +39,6 @@ export const postsReducer = createReducer(
   initialState,
   on(init, (state): PostsState => ({
     ...state,
-    isLoading: true,
-    error: undefined,
   })),
   on(setFilter, (state, action): PostsState => ({
     ...state,
@@ -56,11 +55,15 @@ export const postsReducer = createReducer(
     error: undefined,
     isLoading: true,
   })),
-  on(setPosts, (state, { postsCollection, error }): PostsState => ({
+  on(setPosts, (state, { postsCollection }): PostsState => ({
     ...state,
     posts: postsCollection.items,
-    error: error,
     totalPages: Math.ceil(postsCollection.count / POSTS_PAGE_SIZE),
+    isLoading: false,
+  })),
+  on(setError, (state, { error }): PostsState => ({
+    ...state,
+    error: error,
     isLoading: false,
   })),
   on(initStateFromQueryParams, (state, action): PostsState => ({

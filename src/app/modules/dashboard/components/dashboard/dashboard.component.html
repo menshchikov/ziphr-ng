@@ -14,9 +14,9 @@
     <span class="visually-hidden">Loading...</span>
   </div>
 
-  <app-error-msg *ngIf="state()?.error && !isLoading()" [error]="state().error"></app-error-msg>
+  <app-error-msg *ngIf="error() as err" [error]="err"></app-error-msg>
 
-  <div class="row" *ngIf="!isLoading() && !state().error">
+  <div class="row" *ngIf="!isLoading() && !error()">
 
     <div class="col-lg-4 col-md-6 p-2">
       <div data-ref="statistics-card" class="card">

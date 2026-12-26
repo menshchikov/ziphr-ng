@@ -5,7 +5,8 @@ import {
   selectAlbumsFilter,
   selectAlbumsIsLoading,
   selectAlbumsPageNumber,
-  selectAlbumsTotalPages
+  selectAlbumsTotalPages,
+  selectAlbumsError
 } from "../../store/albums.selectors";
 import {
   init,
@@ -27,6 +28,7 @@ export class AlbumsComponent implements OnInit {
   readonly isLoading = this.store$.selectSignal(selectAlbumsIsLoading);
   readonly pageNum = this.store$.selectSignal(selectAlbumsPageNumber);
   readonly pages = this.store$.selectSignal(selectAlbumsTotalPages);
+  readonly error = this.store$.selectSignal(selectAlbumsError)
 
   ngOnInit(): void {
     this.store$.dispatch(init());

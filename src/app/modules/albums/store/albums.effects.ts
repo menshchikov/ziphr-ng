@@ -12,7 +12,7 @@ import {
   setAlbumsWithPhotos,
   setFilter,
   setPageNum,
-  SetFilterType,
+  SetFilterType, setError,
 } from "./albums.actions";
 import {
   DataService,
@@ -74,8 +74,8 @@ export class AlbumsEffects {
       }),
       switchMap(({getCollectionParams}) => {
         return this.dataService.getAlbumsWithPhotos(getCollectionParams).pipe(
-          map((collection) => setAlbumsWithPhotos({collection, error: undefined})),
-          catchError(err => of(setAlbumsWithPhotos({collection: undefined, error: err})))
+          map((collection) => setAlbumsWithPhotos({collection})),
+          catchError(err => of(setError({ error: err})))
         )
       })
     )

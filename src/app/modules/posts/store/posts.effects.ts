@@ -8,7 +8,7 @@ import {
   getPosts,
   GetPostsType,
   init,
-  initStateFromQueryParams,
+  initStateFromQueryParams, setError,
   setFilter,
   SetFilterType,
   setPageNum,
@@ -29,12 +29,8 @@ import {
   ActivatedRoute,
   Router
 } from "@angular/router";
-import {
-  Store
-} from "@ngrx/store";
-import { initialState } from "../../albums/store/albums.reducer";
 import {GetCollectionParams} from "../../../model/getCollectionFilter";
-import {POSTS_PAGE_SIZE} from "./posts.reducer";
+import {initialState, POSTS_PAGE_SIZE} from "./posts.reducer";
 
 @Injectable()
 export class PostsEffects {
@@ -78,8 +74,8 @@ export class PostsEffects {
       }),
       switchMap(({ getCollectionParams }) => {
         return this.dataService.getPosts(getCollectionParams).pipe(
-          map((postsCollection) => setPosts({ postsCollection, error: undefined })),
-          catchError(err => of(setPosts({ postsCollection: undefined, error: err })))
+          map((postsCollection) => setPosts({ postsCollection})),
+          catchError(err => of(setError({  error: err })))
         )
       })
     )

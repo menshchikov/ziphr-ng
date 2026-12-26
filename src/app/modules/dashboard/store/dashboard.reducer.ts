@@ -21,7 +21,7 @@ export interface DashboardState {
 
 export const initialState: DashboardState = {
   albumsCount: 0,
-  isLoading: false,
+  isLoading: true,
   latestPhotos: [],
   latestPosts: [],
   photosCount: 0,
@@ -31,11 +31,6 @@ export const initialState: DashboardState = {
 
 export const dashboardReducer = createReducer(
   initialState,
-  on(init,(state ): DashboardState => ({
-    ...state,
-    isLoading: true,
-    error: undefined,
-  })),
   on(setState, (state, { state: newState }): DashboardState => ({
     ...newState,
     isLoading: false

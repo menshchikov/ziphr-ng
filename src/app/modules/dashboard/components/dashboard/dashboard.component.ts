@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-
+  computed,
   OnInit, inject
 } from '@angular/core';
 import {
@@ -25,6 +25,8 @@ export class DashboardComponent implements OnInit {
   private readonly store = inject(Store);
   readonly isLoading = this.store.selectSignal(selectDashboardIsLoading);
   readonly state = this.store.selectSignal(selectDashboardState);
+
+  readonly error = computed(() => this.state().error);
 
   ngOnInit(): void {
     this.store.dispatch(init());

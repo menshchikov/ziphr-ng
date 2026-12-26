@@ -6,6 +6,7 @@ import {
   setPageNum,
   setAlbumsWithPhotos,
   getAlbumsWithPhotos,
+  setError
 } from "./albums.actions";
 import {AlbumWithPhotos} from "../../../model/album";
 import {GetCollectionFilter} from "../../../model/getCollectionFilter";
@@ -18,7 +19,7 @@ export interface AlbumsState {
   albumsWithPhotos: AlbumWithPhotos[];
   pageNumber: number;
   filter: GetCollectionFilter;
-  error: Error;
+  error?: Error;
   totalPages: number;
 }
 
@@ -54,8 +55,12 @@ export const albumsReducer = createReducer(
   on(setAlbumsWithPhotos, (state, action): AlbumsState => ({
     ...state,
     albumsWithPhotos: action.collection.items,
-    error: action.error,
     totalPages: Math.ceil(action.collection.count / ALBUMS_PAGE_SIZE),
+    isLoading: false,
+  })),
+  on(setError, (state, action): AlbumsState => ({
+    ...state,
+    error: action.error,
     isLoading: false,
   })),
   on(initStateFromQueryParams, (state, action): AlbumsState => ({

@@ -25,3 +25,7 @@ export const selectAlbumsTotalPages = createSelector(
   selectAlbumsState,
   state => state.totalPages
 )
+export const selectAlbumsError = createSelector(
+  selectAlbumsState,
+  state => state.error
+)

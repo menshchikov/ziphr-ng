@@ -21,7 +21,7 @@
     </div>
   </div>
 
-  <ng-container *ngIf="!isLoading()">
+  <ng-container *ngIf="!isLoading() && !error()">
     <div class="row py-2">
       <div *ngFor="let album of albums()" class="col-sm-12 col-md-6 col-xxl-3 py-2">
         <div class="card">
@@ -43,5 +43,7 @@
   <div *ngIf="isLoading()" class="spinner-border d-block my-2" role="status">
     <span class="visually-hidden">Loading...</span>
   </div>
+
+  <app-error-msg *ngIf="error()" [error]="error()"></app-error-msg>
 
 </div>

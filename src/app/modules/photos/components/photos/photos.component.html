@@ -22,7 +22,7 @@
     </div>
   </div>
 
-  <div *ngIf="photos() && isLoading() === false" >
+  <div *ngIf="!isLoading() && !error()" >
     <div class="row">
       <div *ngFor="let photo of photos()" class="col-sm-12 col-md-3 col-xxl-2 py-1">
         <div>
