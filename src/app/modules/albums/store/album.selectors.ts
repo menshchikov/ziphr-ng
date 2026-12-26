@@ -33,3 +33,7 @@ export const selectAlbumPhotos = createSelector(
   selectAlbumState,
   state => state.photos
 )
+export const selectAlbumError = createSelector(
+  selectAlbumState,
+  state => state.error
+)

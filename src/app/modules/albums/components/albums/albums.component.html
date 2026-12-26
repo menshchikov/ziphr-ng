@@ -8,7 +8,7 @@
 
   <h1>Albums</h1>
 
-  <div class="btn-group me-3" *ngIf="(filter$|async) as filter">
+  <div class="btn-group me-3" *ngIf="filter() as filter">
     <input type="text" class="form-control" aria-label="Text input with dropdown button"
            (input)="setFilterExpression($event)"
            [value]="filter.expression">
@@ -21,9 +21,9 @@
     </div>
   </div>
 
-  <ng-container *ngIf="(isLoading$|async)===false">
+  <ng-container *ngIf="!isLoading()">
     <div class="row py-2">
-      <div *ngFor="let album of (albums$|async)" class="col-sm-12 col-md-6 col-xxl-3 py-2">
+      <div *ngFor="let album of albums()" class="col-sm-12 col-md-6 col-xxl-3 py-2">
         <div class="card">
           <div class="card-header text-nowrap overflow-hidden text-truncate">
             <a [routerLink]="album.id.toString(10)">{{album.title}}</a>
@@ -36,11 +36,11 @@
       </div>
     </div>
 
-    <app-paginator [currentPageNum]="(pageNum$|async)" [totalCount]="(pages$|async)"
+    <app-paginator [currentPageNum]="pageNum()" [totalCount]="pages()"
                    (pageChanged)="changePage($event)"></app-paginator>
   </ng-container>
 
-  <div *ngIf="(isLoading$|async)" class="spinner-border d-block my-2" role="status">
+  <div *ngIf="isLoading()" class="spinner-border d-block my-2" role="status">
     <span class="visually-hidden">Loading...</span>
   </div>
 

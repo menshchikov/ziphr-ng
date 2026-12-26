@@ -15,7 +15,7 @@ import {
   getPhotos,
   GetPhotosType,
   setPhotos,
-  GetAlbumType,
+  GetAlbumType, setError,
 } from "./album.actions";
 import {
   DataService,
@@ -42,7 +42,6 @@ import {
   selectRouteParams,
 } from "../../../store/app.selector";
 import {GetCollectionParams} from "../../../model/getCollectionFilter";
-import {ALBUMS_PAGE_SIZE} from "./albums.reducer";
 
 @Injectable()
 export class AlbumEffects {
@@ -70,7 +69,7 @@ export class AlbumEffects {
             // { fieldName: 'albumId', expression: albumIdStr, operator: 'eq' }
           ];
         }
-        getCollectionParams.pageSize = ALBUMS_PAGE_SIZE;
+        getCollectionParams.pageSize = ALBUM_PHOTOS_PAGE_SIZE;
         const queryParams = this.dataService.parseCollectionParamsToQueryParams(getCollectionParams);
         this.router.navigate(
           [],
@@ -96,8 +95,8 @@ export class AlbumEffects {
       ofType(getAlbum.type),
       switchMap((action: GetAlbumType) => {
         return this.dataService.getAlbum(action.albumId).pipe(
-          map((album) => setAlbum({ album, error: undefined })),
-          catchError(err => of(setAlbum({ album: undefined, error: err })))
+          map((album) => setAlbum({ album })),
+          catchError(err => of(setError({  error: err })))
         )
       })
     )
@@ -135,8 +134,8 @@ export class AlbumEffects {
       ofType(getPhotos.type),
       switchMap((action: GetPhotosType) => {
         return this.dataService.getPhotos({...action.getCollectionParams}).pipe(
-          map((collection) => setPhotos({ photos:collection, error: undefined })),
-          catchError(err => of(setPhotos({ photos: undefined, error: err })))
+          map((collection) => setPhotos({ photos:collection })),
+          catchError(err => of(setError({ error: err })))
         )
       })
     )

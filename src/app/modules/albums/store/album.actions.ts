@@ -24,7 +24,7 @@ export const getAlbum = createAction(
 
 export const setAlbum = createAction(
   '[Album] setAlbum',
-  props<{ album: Album, error: HttpErrorResponse }>()
+  props<{ album: Album}>()
 );
 
 export const getPhotos = createAction(
@@ -34,7 +34,12 @@ export const getPhotos = createAction(
 
 export const setPhotos = createAction(
   '[Album] setPhotos',
-  props<{ photos: Collection<Photo>, error: HttpErrorResponse }>()
+  props<{ photos: Collection<Photo> }>()
+);
+
+export const setError = createAction(
+  '[Album] setError',
+  props<{ error: HttpErrorResponse }>()
 );
 
 export const setFilter = createAction(

@@ -8,12 +8,12 @@ import {
   setFilter,
   setPageNum,
   setPhotos,
+  setError
 } from "./album.actions";
 import {
   Album,
 } from "../../../model/album";
 import { Photo } from "../../../model/photo";
-import { HttpErrorResponse } from "@angular/common/http";
 import {GetCollectionFilter} from "../../../model/getCollectionFilter";
 
 export const albumFeatureKey = 'album';
@@ -29,12 +29,12 @@ export interface AlbumState {
   photosFilter: GetCollectionFilter,
   totalCount: number,
   currentPageNum: number,
-  error: HttpErrorResponse,
+  error?: Error,
 }
 
 export const initialState: AlbumState = {
-  isAlbumLoading: false,
-  isPhotosLoading: false,
+  isAlbumLoading: true,
+  isPhotosLoading: true,
   albumId: 0,
   album: undefined,
   photos: [],
@@ -48,9 +48,6 @@ export const albumReducer = createReducer(
   initialState,
   on(init,(state ): AlbumState => ({
     ...state,
-    isAlbumLoading: true,
-    isPhotosLoading: true,
-    error: undefined,
   })),
   on(setFilter, (state, action): AlbumState => ({
     ...state,
@@ -71,7 +68,6 @@ export const albumReducer = createReducer(
   on(setAlbum, (state, action): AlbumState => ({
     ...state,
     album: action.album,
-    error: action.error,
     isAlbumLoading: false,
   })),
   on(getPhotos, (state, action): AlbumState => ({
@@ -84,8 +80,11 @@ export const albumReducer = createReducer(
     ...state,
     photos: action.photos.items,
     totalCount: Math.ceil(action.photos.count / ALBUM_PHOTOS_PAGE_SIZE),
-    error: action.error,
     isPhotosLoading: false,
+  })),
+  on(setError, (state, action): AlbumState => ({
+    ...state,
+    error: action.error,
   })),
   on(initStateFromQueryParams, (state, action): AlbumState => ({
     ...state,

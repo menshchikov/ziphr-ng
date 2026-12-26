@@ -25,7 +25,7 @@ export interface AlbumsState {
 export const initialState: AlbumsState = {
   albumsWithPhotos: [],
   filter: {fieldName: "userId", expression: '', operator: 'eq'},
-  isLoading: false,
+  isLoading: true,
   pageNumber: 0,
   error: undefined,
   totalPages: 0,
@@ -35,8 +35,6 @@ export const albumsReducer = createReducer(
   initialState,
   on(init, (state): AlbumsState => ({
     ...state,
-    isLoading: true,
-    error: undefined,
   })),
   on(setFilter, (state, action): AlbumsState => ({
     ...state,

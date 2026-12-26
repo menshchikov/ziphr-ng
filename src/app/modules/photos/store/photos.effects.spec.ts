@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 import { PhotosEffects } from './photos.effects';
 import { provideMockStore } from "@ngrx/store/testing";
-import { initialState } from "./photos.reducer";
+import {initialState, photosFeatureKey} from "./photos.reducer";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { RouterTestingModule } from "@angular/router/testing";
 
@@ -17,7 +17,7 @@ describe('PhotosEffects', () => {
       providers: [
         PhotosEffects,
         provideMockActions(() => actions$),
-        provideMockStore({initialState: initialState})
+        provideMockStore({ initialState: {[photosFeatureKey]:initialState} }),
       ],
       imports:[
         HttpClientTestingModule,
