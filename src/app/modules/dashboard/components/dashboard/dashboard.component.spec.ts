@@ -3,23 +3,19 @@ import {
   TestBed,
   waitForAsync
 } from '@angular/core/testing';
-
-import {DashboardComponent} from './dashboard.component';
+import {Store} from "@ngrx/store";
 import {
   MockStore,
   provideMockStore
 } from "@ngrx/store/testing";
-import {
-  Store
-} from "@ngrx/store";
-import {
-  initialState
-} from "../../store/dashboard.reducer";
+import {initialState} from "../../store/dashboard.reducer";
 import {
   selectDashboardIsLoading,
   selectDashboardState
 } from "../../store/dashboard.selectors";
-import {UtilsModule} from "../../../utils/utils.module";
+import {provideRouter} from "@angular/router";
+import {DASHBOARD_ROUTES} from "../../dashboard.routes";
+import {DashboardComponent} from './dashboard.component';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
@@ -28,9 +24,8 @@ describe('DashboardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [DashboardComponent],
       imports: [
-        UtilsModule,
+        DashboardComponent,
       ],
       providers: [
         provideMockStore({
@@ -41,10 +36,10 @@ describe('DashboardComponent', () => {
             }
           ]
         }),
+        provideRouter(DASHBOARD_ROUTES)
       ]
     })
       .compileComponents();
-
   });
 
   beforeEach(() => {
@@ -66,6 +61,7 @@ describe('DashboardComponent', () => {
       latestPosts: [],
       latestPhotos: []
     });
+    store.overrideSelector(selectDashboardIsLoading, true);
 
     fixture = TestBed.createComponent(DashboardComponent);
     fixture.detectChanges();

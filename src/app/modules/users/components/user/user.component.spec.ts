@@ -1,9 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { UserComponent } from './user.component';
-import { RouterTestingModule } from "@angular/router/testing";
-import { DataService } from "../../../../services/data.service";
-import { HttpClientTestingModule } from "@angular/common/http/testing";
+import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {RouterTestingModule} from "@angular/router/testing";
+import {HttpClientTestingModule} from "@angular/common/http/testing";
+import {UserComponent} from './user.component';
+import {DataService} from "../../../../services/data.service";
 
 describe('UserComponent', () => {
   let component: UserComponent;
@@ -11,16 +10,16 @@ describe('UserComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ UserComponent ],
-      imports:[
+      imports: [
         RouterTestingModule,
-        HttpClientTestingModule
+        HttpClientTestingModule,
+        UserComponent
       ],
-      providers:[
+      providers: [
         DataService
       ]
     })
-    .compileComponents();
+      .compileComponents();
   });
 
   beforeEach(() => {

@@ -1,6 +1,7 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { MenuComponent } from './menu.component';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {provideRouter, RouterLinkActive} from "@angular/router";
+import {APP_ROUTES} from "../../app.routes";
+import {MenuComponent} from './menu.component';
 
 describe('MenuComponent', () => {
   let component: MenuComponent;
@@ -8,9 +9,10 @@ describe('MenuComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MenuComponent ]
+      imports: [MenuComponent, RouterLinkActive],
+      providers: [provideRouter(APP_ROUTES)]
     })
-    .compileComponents();
+      .compileComponents();
   });
 
   beforeEach(() => {

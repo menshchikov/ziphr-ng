@@ -20,12 +20,24 @@ import {
   selectAlbumError
 } from "../../store/album.selectors";
 import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
+import { PaginatorComponent } from '../../../utils/components/paginator/paginator.component';
+import { ErrorMsgComponent } from '../../../utils/components/error-msg/error-msg.component';
+import { NgIf, NgFor } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-album',
-  templateUrl: './album.component.html',
-  styleUrls: ['./album.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-album',
+    templateUrl: './album.component.html',
+    styleUrls: ['./album.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [
+        RouterLink,
+        NgIf,
+        ErrorMsgComponent,
+        NgFor,
+        PaginatorComponent,
+    ],
 })
 export class AlbumComponent implements OnInit {
   private readonly store = inject(Store);

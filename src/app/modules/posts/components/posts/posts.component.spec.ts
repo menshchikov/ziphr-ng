@@ -4,7 +4,7 @@ import {
   waitForAsync
 } from '@angular/core/testing';
 
-import { PostsComponent } from './posts.component';
+import {PostsComponent} from './posts.component';
 import {
   MockStore,
   provideMockStore
@@ -21,10 +21,9 @@ import {
   selectPostsTotalPages
 } from "../../store/posts.selectors";
 import {postsFeatureKey, PostsState, initialState} from "../../store/posts.reducer";
-import { Post } from "../../../../model/post";
-import { UtilsModule } from "../../../utils/utils.module";
-import { POSTS_MOCK } from "../../../../mocks/posts.mock";
-import { RouterTestingModule } from "@angular/router/testing";
+import {Post} from "../../../../model/post";
+import {POSTS_MOCK} from "../../../../mocks/posts.mock";
+import {RouterTestingModule} from "@angular/router/testing";
 import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
 
 describe('PostsComponent', () => {
@@ -32,7 +31,7 @@ describe('PostsComponent', () => {
   let fixture: ComponentFixture<PostsComponent>;
   let store: MockStore<PostsState>;
 
-  let selectPostsIsLoadingMock:  MemoizedSelector<PostsState, boolean>;
+  let selectPostsIsLoadingMock: MemoizedSelector<PostsState, boolean>;
   let selectPostsPostsMock: MemoizedSelector<PostsState, Post[]>;
   let selectPostsFilterMock: MemoizedSelector<PostsState, GetCollectionFilter>;
   let selectPostsPageNumberMock: MemoizedSelector<PostsState, number>;
@@ -40,13 +39,12 @@ describe('PostsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PostsComponent ],
-      imports: [UtilsModule, RouterTestingModule],
+      imports: [RouterTestingModule, PostsComponent],
       providers: [
-        provideMockStore({ initialState: {[postsFeatureKey]:initialState} }),
+        provideMockStore({initialState: {[postsFeatureKey]: initialState}}),
       ]
     })
-    .compileComponents();
+      .compileComponents();
 
     store = TestBed.inject<any>(Store);
 
@@ -71,7 +69,7 @@ describe('PostsComponent', () => {
 
   it('should show loading, filter', waitForAsync(() => {
     selectPostsIsLoadingMock.setResult(true);
-    selectPostsFilterMock.setResult({ fieldName:'userId', expression: 'abc', operator: 'eq' });
+    selectPostsFilterMock.setResult({fieldName: 'userId', expression: 'abc', operator: 'eq'});
     store.refreshState();
 
     fixture = TestBed.createComponent(PostsComponent);
@@ -88,7 +86,7 @@ describe('PostsComponent', () => {
   it('should show table', waitForAsync(() => {
     selectPostsIsLoadingMock.setResult(false);
     selectPostsPostsMock.setResult([...POSTS_MOCK.slice(0, 3)]);
-    selectPostsFilterMock.setResult({ fieldName:'title', expression: 'abc', operator: 'ct' });
+    selectPostsFilterMock.setResult({fieldName: 'title', expression: 'abc', operator: 'ct'});
     selectPostsPageNumberMock.setResult(0);
     selectPostsTotalPagesMock.setResult(1);
     store.refreshState();
@@ -107,7 +105,7 @@ describe('PostsComponent', () => {
   it('should show table with paging', waitForAsync(() => {
     selectPostsIsLoadingMock.setResult(false);
     selectPostsPostsMock.setResult([...POSTS_MOCK.slice(0, 4)]);
-    selectPostsFilterMock.setResult({ fieldName:'title', expression: 'abc', operator: 'ct' });
+    selectPostsFilterMock.setResult({fieldName: 'title', expression: 'abc', operator: 'ct'});
     selectPostsPageNumberMock.setResult(1);
     selectPostsTotalPagesMock.setResult(2);
     store.refreshState();

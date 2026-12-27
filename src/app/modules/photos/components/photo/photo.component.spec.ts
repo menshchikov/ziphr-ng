@@ -1,9 +1,8 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { PhotoComponent } from './photo.component';
-import { RouterTestingModule } from "@angular/router/testing";
-import { DataService } from "../../../../services/data.service";
-import { HttpClientTestingModule } from "@angular/common/http/testing";
+import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {RouterTestingModule} from "@angular/router/testing";
+import {HttpClientTestingModule} from "@angular/common/http/testing";
+import {PhotoComponent} from './photo.component';
+import {DataService} from "../../../../services/data.service";
 
 describe('PhotoComponent', () => {
   let component: PhotoComponent;
@@ -11,16 +10,16 @@ describe('PhotoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PhotoComponent ],
       imports: [
         HttpClientTestingModule,
-        RouterTestingModule
+        RouterTestingModule,
+        PhotoComponent
       ],
-      providers:[
+      providers: [
         DataService,
       ]
     })
-    .compileComponents();
+      .compileComponents();
   });
 
   beforeEach(() => {

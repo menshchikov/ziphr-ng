@@ -1,4 +1,4 @@
-import {  createReducer, on } from '@ngrx/store';
+import {createFeature, createReducer, on} from '@ngrx/store';
 import {
   getAlbum,
   getPhotos,
@@ -24,24 +24,24 @@ export interface AlbumState {
   isAlbumLoading: boolean,
   isPhotosLoading: boolean,
   albumId: number,
-  album: Album,
+  album: Album | null,
   photos: Photo[],
   photosFilter: GetCollectionFilter,
   totalCount: number,
   currentPageNum: number,
-  error?: Error,
+  error: Error | null,
 }
 
 export const initialState: AlbumState = {
   isAlbumLoading: true,
   isPhotosLoading: true,
   albumId: 0,
-  album: undefined,
+  album: null,
   photos: [],
   photosFilter: { fieldName: 'title', expression: '', operator: 'ct' },
   totalCount: 0,
   currentPageNum: 0,
-  error: undefined,
+  error: null,
 };
 
 export const albumReducer = createReducer(
@@ -61,8 +61,8 @@ export const albumReducer = createReducer(
   on(getAlbum, (state, action): AlbumState => ({
     ...state,
     albumId: action.albumId,
-    album: undefined,
-    error: undefined,
+    album: null,
+    error: null,
     isAlbumLoading: true,
   })),
   on(setAlbum, (state, action): AlbumState => ({
@@ -72,8 +72,8 @@ export const albumReducer = createReducer(
   })),
   on(getPhotos, (state, action): AlbumState => ({
     ...state,
-    photos: undefined,
-    error: undefined,
+    photos: null,
+    error: null,
     isPhotosLoading: true,
   })),
   on(setPhotos, (state, action): AlbumState => ({
@@ -92,3 +92,8 @@ export const albumReducer = createReducer(
     currentPageNum: action.getCollectionParams.pageNumber,
   }))
 );
+
+export const albumFeature = createFeature({
+  name: albumFeatureKey,
+  reducer: albumReducer
+});

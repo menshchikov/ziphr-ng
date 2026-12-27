@@ -14,7 +14,7 @@
     <span class="visually-hidden">Loading...</span>
   </div>
 
-  <app-error-msg *ngIf="error() as err" [error]="err"></app-error-msg>
+  <app-error-msg *ngIf="error()" [error]="error()"></app-error-msg>
 
   <div class="row" *ngIf="!isLoading() && !error()">
 
@@ -52,7 +52,7 @@
           <div class="row">
             <div *ngFor="let photo of state().latestPhotos"
                  class="col-4 p-3">
-              <img [src]="photo.thumbnailUrl" class="img-thumbnail">
+              <img [src]="photo.thumbnailUrl" class="img-thumbnail" alt="photo thumbnail">
               <div class="text-truncate overflow-hidden bg-light">
                 <a [routerLink]="'/photos/'+photo.id">{{photo.title}}</a></div>
             </div>

@@ -1,15 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
-import {
-  User,
-} from "../../../../model/user";
-import { ActivatedRoute } from "@angular/router";
-import {
-  Album,
-} from "../../../../model/album";
-import { Post } from "../../../../model/post";
-import {
-  DataService
-} from "../../../../services/data.service";
+import {Component, OnInit, inject} from '@angular/core';
+import {ActivatedRoute, RouterLink} from "@angular/router";
 import {
   catchError,
   combineLatest,
@@ -17,29 +7,44 @@ import {
   of,
   take
 } from "rxjs";
-import { HttpErrorResponse } from "@angular/common/http";
+import {HttpErrorResponse} from "@angular/common/http";
+import {NgIf, NgFor} from '@angular/common';
 import {GetCollectionParams} from "../../../../model/getCollectionFilter";
+import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.component';
+import {NotFoundComponent} from '../../../utils/components/not-found/not-found.component';
+import {User,} from "../../../../model/user";
+import {Album,} from "../../../../model/album";
+import {Post} from "../../../../model/post";
+import {DataService} from "../../../../services/data.service";
 
 @Component({
   selector: 'app-user',
   templateUrl: './user.component.html',
-  styleUrls: ['./user.component.scss']
+  styleUrls: ['./user.component.scss'],
+  standalone: true,
+  imports: [
+    NgIf,
+    NgFor,
+    RouterLink,
+    NotFoundComponent,
+    ErrorMsgComponent
+  ]
 })
 export class UserComponent implements OnInit {
-  user: User ;
+  user: User;
   isLoading = false;
-  userId:number;
+  userId: number;
   albums: Album[] = [];
   posts: Post[] = [];
   error: HttpErrorResponse;
 
-    private readonly activatedRoute = inject(ActivatedRoute);
-    private readonly dataService = inject(DataService);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly dataService = inject(DataService);
 
   ngOnInit(): void {
     this.isLoading = true;
     const userIdStr = this.activatedRoute.snapshot.params['id'];
-    this.userId = parseInt(userIdStr,10);
+    this.userId = parseInt(userIdStr, 10);
     const getAlbumsParams: GetCollectionParams = {
       pageSize: 5,
       pageNumber: 0,
@@ -61,11 +66,11 @@ export class UserComponent implements OnInit {
         return of(undefined);
       }),
       finalize(() => this.isLoading = false),
-      )
-      .subscribe(([user, albumsCollection, postsCOllectoin]) => {
+    )
+      .subscribe(([user, albumsCollection, postsCollection]) => {
         this.user = user;
         this.albums = albumsCollection.items;
-        this.posts = postsCOllectoin.items;
+        this.posts = postsCollection.items;
         this.isLoading = false;
       });
 

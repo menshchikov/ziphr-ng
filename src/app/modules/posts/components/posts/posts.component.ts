@@ -1,11 +1,18 @@
 import {
+  NgbDropdown,
+  NgbDropdownToggle,
+  NgbDropdownMenu,
+  NgbDropdownButtonItem,
+  NgbDropdownItem
+} from '@ng-bootstrap/ng-bootstrap';
+import {NgIf, NgFor} from '@angular/common';
+import {RouterLink} from '@angular/router';
+import {
   ChangeDetectionStrategy,
   Component,
   OnInit, inject
 } from '@angular/core';
-import {
-  Store
-} from "@ngrx/store";
+import {Store} from "@ngrx/store";
 import {
   init,
   setFilter,
@@ -19,12 +26,27 @@ import {
   selectPostsPosts,
   selectPostsTotalPages
 } from "../../store/posts.selectors";
+import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.component';
+import {PaginatorComponent} from '../../../utils/components/paginator/paginator.component';
 
 @Component({
   selector: 'app-posts',
   templateUrl: './posts.component.html',
   styleUrls: ['./posts.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [
+    RouterLink,
+    NgIf,
+    NgbDropdown,
+    NgbDropdownToggle,
+    NgbDropdownMenu,
+    NgbDropdownButtonItem,
+    NgbDropdownItem,
+    NgFor,
+    PaginatorComponent,
+    ErrorMsgComponent
+  ]
 })
 export class PostsComponent implements OnInit {
   private readonly store = inject(Store);

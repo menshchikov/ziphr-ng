@@ -1,11 +1,14 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
+import {RouterLinkActive, RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-menu',
   templateUrl: './menu.component.html',
-  styleUrls: ['./menu.component.scss']
+  styleUrls: ['./menu.component.scss'],
+  standalone: true,
+  imports: [RouterLinkActive, RouterLink]
 })
-export class MenuComponent  {
+export class MenuComponent {
 
   constructor() { }
 

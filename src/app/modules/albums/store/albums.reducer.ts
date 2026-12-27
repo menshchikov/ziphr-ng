@@ -1,4 +1,4 @@
-import {createReducer, on} from '@ngrx/store';
+import {createFeature, createReducer, on} from '@ngrx/store';
 import {
   init,
   initStateFromQueryParams,
@@ -19,7 +19,7 @@ export interface AlbumsState {
   albumsWithPhotos: AlbumWithPhotos[];
   pageNumber: number;
   filter: GetCollectionFilter;
-  error?: Error;
+  error: Error | null;
   totalPages: number;
 }
 
@@ -28,7 +28,7 @@ export const initialState: AlbumsState = {
   filter: {fieldName: "userId", expression: '', operator: 'eq'},
   isLoading: true,
   pageNumber: 0,
-  error: undefined,
+  error: null,
   totalPages: 0,
 };
 
@@ -49,7 +49,7 @@ export const albumsReducer = createReducer(
   on(getAlbumsWithPhotos, (state, action): AlbumsState => ({
     ...state,
     albumsWithPhotos: [],
-    error: undefined,
+    error: null,
     isLoading: true,
   })),
   on(setAlbumsWithPhotos, (state, action): AlbumsState => ({
@@ -69,3 +69,8 @@ export const albumsReducer = createReducer(
     pageNumber: action.getCollectionParams.pageNumber,
   }))
 );
+
+export const albumsFeature = createFeature({
+  name: albumsFeatureKey,
+  reducer: albumsReducer
+})

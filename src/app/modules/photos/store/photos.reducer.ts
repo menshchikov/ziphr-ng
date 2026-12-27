@@ -1,7 +1,6 @@
-import { createReducer, on } from '@ngrx/store';
+import {createFeature, createReducer, on} from '@ngrx/store';
 import * as PhotosActions from './photos.actions';
-import { Photo } from "../../../model/photo";
-
+import {Photo} from "../../../model/photo";
 import {GetCollectionFilter} from "../../../model/getCollectionFilter";
 
 export const photosFeatureKey = 'photos';
@@ -13,28 +12,27 @@ export interface PhotosState {
   filter: GetCollectionFilter;
   pageNumber: number;
   totalCount: number;
-  error?: Error;
+  error: Error | null;
 }
 
 export const initialState: PhotosState = {
   photos: [],
   isLoading: false,
-  filter: {fieldName:'albumId', expression: '', operator: 'eq'},
+  filter: {fieldName: 'albumId', expression: '', operator: 'eq'},
   pageNumber: 0,
   totalCount: 0,
-  error: undefined,
+  error: null,
 };
 
-export const reducer = createReducer(
+export const photosReducer = createReducer(
   initialState,
-
   on(PhotosActions.init, (state): PhotosState => state),
   on(PhotosActions.getPhotos, (state, action): PhotosState => {
     return {
       ...state,
       isLoading: true,
       photos: [],
-      error: undefined,
+      error: null,
     }
   }),
   on(PhotosActions.initStateFromQueryParams, (state, action): PhotosState => {
@@ -72,5 +70,9 @@ export const reducer = createReducer(
       pageNumber: action.pageNum,
     }
   }),
-
 );
+
+export const photosFeature = createFeature({
+  name: photosFeatureKey,
+  reducer: photosReducer
+});

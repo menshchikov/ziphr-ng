@@ -44,7 +44,7 @@ import {
 import {GetCollectionParams} from "../../../model/getCollectionFilter";
 
 @Injectable()
-export class AlbumEffects {
+export class albumEffects {
 
     private readonly actions$=inject(Actions);
     private readonly dataService=inject(DataService);

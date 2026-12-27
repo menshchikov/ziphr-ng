@@ -7,7 +7,8 @@ import {
   selector: 'app-error-msg',
   templateUrl: './error-msg.component.html',
   styleUrls: ['./error-msg.component.scss'],
+  standalone: true,
 })
-export class ErrorMsgComponent  {
+export class ErrorMsgComponent {
   @Input({required: true}) error!: Error;
 }

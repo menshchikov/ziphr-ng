@@ -1,8 +1,5 @@
-import {
-  createReducer,
-  on
-} from '@ngrx/store';
-import { Post } from "../../../model/post";
+import {createFeature, createReducer, on} from '@ngrx/store';
+import {Post} from "../../../model/post";
 import {
   getPosts,
   init,
@@ -22,16 +19,16 @@ export interface PostsState {
   posts: Post[];
   pageNumber: number;
   filter: GetCollectionFilter;
-  error?: Error;
+  error: Error | null;
   totalPages: number;
 }
 
 export const initialState: PostsState = {
   posts: [],
-  filter: { fieldName: "userId", expression: '', operator: 'eq' },
+  filter: {fieldName: "userId", expression: '', operator: 'eq'},
   isLoading: true,
   pageNumber: 0,
-  error: undefined,
+  error: null,
   totalPages: 0,
 };
 
@@ -45,23 +42,23 @@ export const postsReducer = createReducer(
     filter: action.filter,
     pageNumber: 0,
   })),
-  on(setPageNum, (state, { pageNum }): PostsState => ({
+  on(setPageNum, (state, {pageNum}): PostsState => ({
     ...state,
     pageNumber: pageNum,
   })),
   on(getPosts, (state, action): PostsState => ({
     ...state,
     posts: [],
-    error: undefined,
+    error: null,
     isLoading: true,
   })),
-  on(setPosts, (state, { postsCollection }): PostsState => ({
+  on(setPosts, (state, {postsCollection}): PostsState => ({
     ...state,
     posts: postsCollection.items,
     totalPages: Math.ceil(postsCollection.count / POSTS_PAGE_SIZE),
     isLoading: false,
   })),
-  on(setError, (state, { error }): PostsState => ({
+  on(setError, (state, {error}): PostsState => ({
     ...state,
     error: error,
     isLoading: false,
@@ -72,3 +69,8 @@ export const postsReducer = createReducer(
     pageNumber: action.getCollectionParams.pageNumber,
   }))
 );
+
+export const postsFeature = createFeature({
+  name: postsFeatureKey,
+  reducer: postsReducer,
+});
