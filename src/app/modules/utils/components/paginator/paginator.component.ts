@@ -4,23 +4,27 @@ import {
   EventEmitter,
   Input,
   OnChanges,
-  OnInit,
   Output,
   SimpleChanges
 } from '@angular/core';
+import {NgIf, NgClass, NgFor} from '@angular/common';
 
 @Component({
   selector: 'app-paginator',
   templateUrl: './paginator.component.html',
   styleUrls: ['./paginator.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [NgIf, NgClass, NgFor]
 })
-export class PaginatorComponent implements OnChanges{
-@Input() totalCount: number;
-@Input() currentPageNum: number;
-@Output() pageChanged = new EventEmitter<number>();
+export class PaginatorComponent implements OnChanges {
+  @Input() totalCount: number;
+  @Input() currentPageNum: number;
+  @Output() pageChanged = new EventEmitter<number>();
   pagesArray: number[];
-  constructor() { }
+
+  constructor() {
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     const array = [];
@@ -48,21 +52,21 @@ export class PaginatorComponent implements OnChanges{
   }
 
   setPage(num: number) {
-    if(num === -1) {
+    if (num === -1) {
       return;
     }
     this.pageChanged.emit(num);
   }
 
   nextPage() {
-    if(this.currentPageNum === this.totalCount-1){
+    if (this.currentPageNum === this.totalCount - 1) {
       return;
     }
     this.pageChanged.emit(this.currentPageNum + 1);
   }
 
   prevPage() {
-    if(this.currentPageNum === 0){
+    if (this.currentPageNum === 0) {
       return;
     }
     this.pageChanged.emit(this.currentPageNum - 1);

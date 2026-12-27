@@ -15,11 +15,18 @@ import {
 } from "../../store/albums.actions";
 
 import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
+import { ErrorMsgComponent } from '../../../utils/components/error-msg/error-msg.component';
+import { PaginatorComponent } from '../../../utils/components/paginator/paginator.component';
+import { NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownButtonItem, NgbDropdownItem } from '@ng-bootstrap/ng-bootstrap';
+import { NgIf, NgFor } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-albums',
-  templateUrl: './albums.component.html',
-  styleUrls: ['./albums.component.scss']
+    selector: 'app-albums',
+    templateUrl: './albums.component.html',
+    styleUrls: ['./albums.component.scss'],
+    standalone: true,
+    imports: [RouterLink, NgIf, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownButtonItem, NgbDropdownItem, NgFor, PaginatorComponent, ErrorMsgComponent]
 })
 export class AlbumsComponent implements OnInit {
   private readonly store$ = inject(Store);

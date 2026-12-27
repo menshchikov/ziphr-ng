@@ -1,9 +1,5 @@
-import { Injectable, inject } from '@angular/core';
-import {
-  Actions,
-  createEffect,
-  ofType
-} from '@ngrx/effects';
+import {Injectable, inject} from '@angular/core';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {
   getPosts,
   GetPostsType,
@@ -14,9 +10,7 @@ import {
   setPageNum,
   setPosts,
 } from "./posts.actions";
-import {
-  DataService,
-} from "../../../services/data.service";
+import {DataService,} from "../../../services/data.service";
 import {
   catchError,
   debounceTime,
@@ -25,20 +19,17 @@ import {
   switchMap,
   tap
 } from "rxjs";
-import {
-  ActivatedRoute,
-  Router
-} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {GetCollectionParams} from "../../../model/getCollectionFilter";
 import {initialState, POSTS_PAGE_SIZE} from "./posts.reducer";
 
 @Injectable()
-export class PostsEffects {
+export class postsEffects {
 
-    private readonly actions$= inject(Actions);
-    private readonly dataService= inject(DataService);
-    private readonly activatedRoute= inject(ActivatedRoute);
-    private readonly router= inject(Router);
+  private readonly actions$ = inject(Actions);
+  private readonly dataService = inject(DataService);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly router = inject(Router);
 
   $init = createEffect(() => {
     return this.actions$.pipe(
@@ -50,8 +41,8 @@ export class PostsEffects {
           getCollectionParams.filters = [initialState.filter];
         }
         return [
-          initStateFromQueryParams({ getCollectionParams }),
-          getPosts({ getCollectionParams })
+          initStateFromQueryParams({getCollectionParams}),
+          getPosts({getCollectionParams})
         ];
       })
     );
@@ -72,10 +63,10 @@ export class PostsEffects {
             queryParamsHandling: 'merge', // remove to replace all query params by provided
           });
       }),
-      switchMap(({ getCollectionParams }) => {
+      switchMap(({getCollectionParams}) => {
         return this.dataService.getPosts(getCollectionParams).pipe(
-          map((postsCollection) => setPosts({ postsCollection})),
-          catchError(err => of(setError({  error: err })))
+          map((postsCollection) => setPosts({postsCollection})),
+          catchError(err => of(setError({error: err})))
         )
       })
     )
@@ -91,7 +82,7 @@ export class PostsEffects {
           pageNumber: 0,
           filters: [action.filter]
         }
-        return getPosts({ getCollectionParams });
+        return getPosts({getCollectionParams});
       })
     );
   });
@@ -99,11 +90,11 @@ export class PostsEffects {
   $setPageNum = createEffect(() => {
     return this.actions$.pipe(
       ofType(setPageNum.type),
-      map(({ pageNum }) => {
+      map(({pageNum}) => {
         const params = this.activatedRoute.snapshot.queryParams;
         const getCollectionParams = this.dataService.parseQueryParamsToCollectionParams(params);
         getCollectionParams.pageNumber = pageNum;
-        return getPosts({ getCollectionParams })
+        return getPosts({getCollectionParams})
       })
     );
   });

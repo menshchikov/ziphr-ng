@@ -8,7 +8,6 @@ import {
   HttpClient,
   HttpHandler
 } from "@angular/common/http";
-import {UtilsModule} from "../../../utils/utils.module";
 import {provideMockStore} from "@ngrx/store/testing";
 import {albumFeatureKey, initialState} from "../../store/album.reducer";
 
@@ -18,16 +17,15 @@ describe('AlbumComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AlbumComponent],
-      imports: [RouterTestingModule, UtilsModule],
-      providers: [
+    imports: [RouterTestingModule, AlbumComponent],
+    providers: [
         DataService,
         HttpClientTestingModule,
         HttpClient,
         HttpHandler,
-        provideMockStore({initialState: {[albumFeatureKey]: initialState}}),
-      ]
-    })
+        provideMockStore({ initialState: { [albumFeatureKey]: initialState } }),
+    ]
+})
       .compileComponents();
   });
 

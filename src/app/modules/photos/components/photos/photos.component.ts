@@ -1,9 +1,14 @@
+import {Component, inject, OnInit} from '@angular/core';
+import {Store} from "@ngrx/store";
 import {
-  Component, inject,
-  OnInit
-} from '@angular/core';
-
-import { Store } from "@ngrx/store";
+  NgbDropdown,
+  NgbDropdownToggle,
+  NgbDropdownMenu,
+  NgbDropdownButtonItem,
+  NgbDropdownItem
+} from '@ng-bootstrap/ng-bootstrap';
+import {NgIf, NgFor} from '@angular/common';
+import {RouterLink} from '@angular/router';
 import {
   init,
   setFilter,
@@ -17,12 +22,26 @@ import {
   selectPhotosPhotos,
   selectPhotosTotalCount
 } from "../../store/photos.selectors";
-import { GetCollectionFilter} from "../../../../model/getCollectionFilter";
+import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
+import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.component';
+import {PaginatorComponent} from '../../../utils/components/paginator/paginator.component';
 
 @Component({
   selector: 'app-photos',
   templateUrl: './photos.component.html',
-  styleUrls: ['./photos.component.scss']
+  styleUrls: ['./photos.component.scss'],
+  standalone: true,
+  imports: [RouterLink,
+    NgIf,
+    NgbDropdown,
+    NgbDropdownToggle,
+    NgbDropdownMenu,
+    NgbDropdownButtonItem,
+    NgbDropdownItem,
+    NgFor,
+    PaginatorComponent,
+    ErrorMsgComponent
+  ]
 })
 export class PhotosComponent implements OnInit {
   private readonly store = inject(Store);
@@ -40,16 +59,16 @@ export class PhotosComponent implements OnInit {
   setFilterExpression($event: Event) {
     const target = ($event.currentTarget) as HTMLInputElement;
     const expression = target.value;
-    const filter: GetCollectionFilter = { ...this.filter(), expression};
-    this.store.dispatch(setFilter({ filter }));
+    const filter: GetCollectionFilter = {...this.filter(), expression};
+    this.store.dispatch(setFilter({filter}));
   }
 
-  setFilterField(filterField: string, operator: 'eq'|'ct') {
-    const filter: GetCollectionFilter = { ...this.filter(), fieldName: filterField, operator };
-    this.store.dispatch(setFilter({ filter }));
+  setFilterField(filterField: string, operator: 'eq' | 'ct') {
+    const filter: GetCollectionFilter = {...this.filter(), fieldName: filterField, operator};
+    this.store.dispatch(setFilter({filter}));
   }
 
   pageChange($event: number) {
-    this.store.dispatch(setPageNum({ pageNum: $event }));
+    this.store.dispatch(setPageNum({pageNum: $event}));
   }
 }

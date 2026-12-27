@@ -3,27 +3,32 @@ import {
   TestBed,
   waitForAsync
 } from '@angular/core/testing';
-import { RouterTestingModule } from '@angular/router/testing';
-import { AppComponent } from './app.component';
-import { AppModule } from "./app.module";
-import { routes } from "./app-routing.module";
-import { Router } from "@angular/router";
-import { Location } from "@angular/common";
+import {AppComponent} from './app.component';
+import {provideRouter, Router} from "@angular/router";
+import {Location} from "@angular/common";
+import {APP_ROUTES} from "./app.routes";
+import {provideStore} from "@ngrx/store";
+import {provideEffects} from "@ngrx/effects";
+import {provideHttpClient} from "@angular/common/http";
+import {provideHttpClientTesting} from "@angular/common/http/testing";
 
 describe('AppComponent', () => {
-  let router:Router;
-  let location:Location;
+  let router: Router;
+  let location: Location;
   let fixture: ComponentFixture<AppComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        RouterTestingModule.withRoutes(routes),
-        AppModule
-      ],
-      declarations: [
         AppComponent
       ],
+      providers: [
+        provideRouter(APP_ROUTES),
+        provideStore(),
+        provideEffects(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ]
     }).compileComponents();
 
     router = TestBed.inject(Router);
@@ -54,7 +59,7 @@ describe('AppComponent', () => {
     let menuBtn = componentElement.querySelector('app-menu [href="/dashboard"]') as HTMLElement;
     expect(menuBtn.innerText).toBe("Dashboard");
     menuBtn.click();
-    fixture.whenStable().then(() =>{
+    fixture.whenStable().then(() => {
       fixture.detectChanges();
       let menuBtn = componentElement.querySelector('app-menu [href="/dashboard"]') as HTMLElement;
       expect(menuBtn.classList.contains('active')).toBeTrue();
@@ -68,7 +73,7 @@ describe('AppComponent', () => {
     expect(menuBtn.innerText).toBe("Posts");
     expect(menuBtn.classList.contains('active')).toBeFalse();
     menuBtn.click();
-    fixture.whenStable().then(() =>{
+    fixture.whenStable().then(() => {
       fixture.detectChanges();
       let menuBtn = componentElement.querySelector('app-menu [href="/posts"]') as HTMLElement;
       expect(menuBtn.classList.contains('active')).toBeTrue();
@@ -82,7 +87,7 @@ describe('AppComponent', () => {
     expect(menuBtn.innerText).toBe("Albums");
     expect(menuBtn.classList.contains('active')).toBeFalse();
     menuBtn.click();
-    fixture.whenStable().then(() =>{
+    fixture.whenStable().then(() => {
       fixture.detectChanges();
       let menuBtn = componentElement.querySelector('app-menu [href="/albums"]') as HTMLElement;
       expect(menuBtn.classList.contains('active')).toBeTrue();
@@ -96,7 +101,7 @@ describe('AppComponent', () => {
     expect(menuBtn.innerText).toBe("Photos");
     expect(menuBtn.classList.contains('active')).toBeFalse();
     menuBtn.click();
-    fixture.whenStable().then(() =>{
+    fixture.whenStable().then(() => {
       fixture.detectChanges();
       let menuBtn = componentElement.querySelector('app-menu [href="/photos"]') as HTMLElement;
       expect(menuBtn.classList.contains('active')).toBeTrue();

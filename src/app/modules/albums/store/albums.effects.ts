@@ -1,9 +1,19 @@
+import {
+  catchError,
+  debounceTime,
+  map,
+  of,
+  switchMap,
+  tap
+} from "rxjs";
 import {Injectable, inject} from '@angular/core';
+import {ActivatedRoute, Router} from "@angular/router";
 import {
   Actions,
   createEffect,
   ofType
 } from '@ngrx/effects';
+
 import {
   getAlbumsWithPhotos,
   GetAlbumsType,
@@ -14,26 +24,12 @@ import {
   setPageNum,
   SetFilterType, setError,
 } from "./albums.actions";
-import {
-  DataService,
-} from "../../../services/data.service";
-import {
-  catchError,
-  debounceTime,
-  map,
-  of,
-  switchMap,
-  tap
-} from "rxjs";
-import {
-  ActivatedRoute,
-  Router
-} from "@angular/router";
+import {DataService} from "../../../services/data.service";
 import {ALBUMS_PAGE_SIZE, initialState} from "./albums.reducer";
 import {GetCollectionParams} from "../../../model/getCollectionFilter";
 
 @Injectable()
-export class AlbumsEffects {
+export class albumsEffects {
 
   private readonly actions$ = inject(Actions);
   private readonly dataService = inject(DataService);
@@ -75,7 +71,7 @@ export class AlbumsEffects {
       switchMap(({getCollectionParams}) => {
         return this.dataService.getAlbumsWithPhotos(getCollectionParams).pipe(
           map((collection) => setAlbumsWithPhotos({collection})),
-          catchError(err => of(setError({ error: err})))
+          catchError(err => of(setError({error: err})))
         )
       })
     )

@@ -1,12 +1,11 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import {PhotosComponent} from './photos.component';
 import {RouterTestingModule} from "@angular/router/testing";
-import {DataService} from "../../../../services/data.service";
-import {HttpClientTestingModule} from "@angular/common/http/testing";
-import {UtilsModule} from "../../../utils/utils.module";
 import {provideMockStore} from "@ngrx/store/testing";
+import {HttpClientTestingModule} from "@angular/common/http/testing";
 import {initialState, photosFeatureKey} from "../../store/photos.reducer";
+import {PhotosComponent} from './photos.component';
+import {DataService} from "../../../../services/data.service";
 
 describe('PhotosComponent', () => {
   let component: PhotosComponent;
@@ -14,11 +13,10 @@ describe('PhotosComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PhotosComponent],
       imports: [
         RouterTestingModule,
         HttpClientTestingModule,
-        UtilsModule,
+        PhotosComponent,
       ],
       providers: [
         DataService,

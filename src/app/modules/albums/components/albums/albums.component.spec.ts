@@ -2,8 +2,9 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {AlbumsComponent} from './albums.component';
 import {provideMockStore} from "@ngrx/store/testing";
-import {HttpClientTestingModule} from "@angular/common/http/testing";
 import {albumsFeatureKey, initialState} from "../../store/albums.reducer";
+import {provideRouter} from "@angular/router";
+import {ALBUMS_ROUTES} from "../../albums.routes";
 
 describe('AlbumsComponent', () => {
   let component: AlbumsComponent;
@@ -11,10 +12,10 @@ describe('AlbumsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AlbumsComponent],
+      imports: [AlbumsComponent],
       providers: [
         provideMockStore({initialState: {[albumsFeatureKey]: initialState}}),
-        HttpClientTestingModule
+        provideRouter(ALBUMS_ROUTES)
       ]
     })
       .compileComponents();

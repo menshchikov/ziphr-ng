@@ -1,11 +1,7 @@
-import { createReducer, on } from '@ngrx/store';
-import { Post } from "../../../model/post";
-import { Photo } from "../../../model/photo";
-import {
-  init,
-  setState
-} from "./dashboard.actions";
-
+import {createFeature, createReducer, on} from '@ngrx/store';
+import {Post} from "../../../model/post";
+import {Photo} from "../../../model/photo";
+import {setState} from "./dashboard.actions";
 
 export const dashboardFeatureKey = 'dashboard';
 
@@ -16,7 +12,7 @@ export interface DashboardState {
   photosCount: number;
   latestPosts: Post[];
   latestPhotos: Photo[];
-  error?: Error;
+  error: Error | null;
 }
 
 export const initialState: DashboardState = {
@@ -26,13 +22,18 @@ export const initialState: DashboardState = {
   latestPosts: [],
   photosCount: 0,
   postsCount: 0,
-  error: undefined,
+  error: null,
 };
 
 export const dashboardReducer = createReducer(
   initialState,
-  on(setState, (state, { state: newState }): DashboardState => ({
+  on(setState, (state, {state: newState}): DashboardState => ({
     ...newState,
     isLoading: false
   }))
 );
+
+export const dashboardFeature = createFeature({
+  name: dashboardFeatureKey,
+  reducer: dashboardReducer
+})
