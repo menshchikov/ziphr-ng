@@ -5,10 +5,9 @@ import {
 } from '@ngrx/store';
 import { Post } from "../../../model/post";
 import {
-  Collection,
-  GetCollectionFilter,
-  GetCollectionParams
+  Collection
 } from "../../../services/data.service";
+import {GetCollectionFilter, GetCollectionParams} from "../../../model/getCollectionFilter";
 
 export const init = createAction(
   '[Posts] init',
@@ -21,7 +20,7 @@ export const getPosts = createAction(
 
 export const setPosts = createAction(
   '[Posts] setPosts',
-  props<{ postsCollection: Collection<Post>, error: Error }>()
+  props<{ postsCollection: Collection<Post> }>()
 );
 
 export const setFilter = createAction(
@@ -32,6 +31,11 @@ export const setFilter = createAction(
 export const setPageNum = createAction(
   '[Posts] setPageNum',
   props<{ pageNum: number}>()
+)
+
+export const setError = createAction(
+  '[Posts] setError',
+  props<{ error: Error}>()
 )
 
 export const initStateFromQueryParams = createAction(

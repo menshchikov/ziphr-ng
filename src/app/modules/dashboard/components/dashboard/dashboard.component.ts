@@ -1,20 +1,19 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  OnDestroy,
-  OnInit
+  computed,
+  OnInit, inject
 } from '@angular/core';
 import {
-  select,
+
   Store
 } from "@ngrx/store";
-import { init } from "../../store/dashboard.actions";
+import {init} from "../../store/dashboard.actions";
 import {
   selectDashboardIsLoading,
   selectDashboardState
 } from "../../store/dashboard.selectors";
-import { initialState } from "../../store/dashboard.reducer";
-import { Subscription } from "rxjs";
+
 
 @Component({
   selector: 'app-dashboard',
@@ -22,29 +21,15 @@ import { Subscription } from "rxjs";
   styleUrls: ['./dashboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DashboardComponent implements OnInit, OnDestroy {
-  isLoading$ = this.store$.select(selectDashboardIsLoading);
-  state = initialState;
-  private stateSubscription: Subscription;
+export class DashboardComponent implements OnInit {
+  private readonly store = inject(Store);
+  readonly isLoading = this.store.selectSignal(selectDashboardIsLoading);
+  readonly state = this.store.selectSignal(selectDashboardState);
 
-  constructor(
-    private store$: Store
-  ) { }
+  readonly error = computed(() => this.state().error);
 
   ngOnInit(): void {
-    this.store$.dispatch(init());
-
-    this.stateSubscription = this.store$.pipe(
-      select(selectDashboardState),
-    ).subscribe(
-      state => {
-        this.state = state;
-      }
-    )
-  }
-
-  ngOnDestroy(): void {
-    this.stateSubscription.unsubscribe();
+    this.store.dispatch(init());
   }
 
 }

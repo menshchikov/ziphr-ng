@@ -4,7 +4,7 @@ import {
   waitForAsync
 } from '@angular/core/testing';
 
-import { DashboardComponent } from './dashboard.component';
+import {DashboardComponent} from './dashboard.component';
 import {
   MockStore,
   provideMockStore
@@ -13,14 +13,13 @@ import {
   Store
 } from "@ngrx/store";
 import {
-  DashboardState,
   initialState
 } from "../../store/dashboard.reducer";
 import {
   selectDashboardIsLoading,
   selectDashboardState
 } from "../../store/dashboard.selectors";
-import { UtilsModule } from "../../../utils/utils.module";
+import {UtilsModule} from "../../../utils/utils.module";
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
@@ -38,7 +37,7 @@ describe('DashboardComponent', () => {
           selectors: [
             {
               selector: selectDashboardState,
-              value: { ...initialState }
+              value: {...initialState}
             }
           ]
         }),
@@ -62,14 +61,11 @@ describe('DashboardComponent', () => {
   it('should show loading and header only', waitForAsync(() => {
     store.overrideSelector(selectDashboardState, {
       ...initialState,
-      isLoading: true,
-      error: new Error('some error'),
       postsCount: 1,
       photosCount: 1,
       latestPosts: [],
       latestPhotos: []
     });
-    store.overrideSelector(selectDashboardIsLoading, true);
 
     fixture = TestBed.createComponent(DashboardComponent);
     fixture.detectChanges();

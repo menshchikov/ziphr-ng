@@ -1,16 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit
+  OnInit, inject
 } from '@angular/core';
-import {
-  GetCollectionFilter,
-} from "../../../../services/data.service";
-import {
-  tap,
-} from "rxjs";
-import { HttpErrorResponse } from "@angular/common/http";
-import { Store } from "@ngrx/store";
+import {Store} from "@ngrx/store";
 import {
   init,
   setFilter,
@@ -23,8 +16,10 @@ import {
   selectAlbumPageNumber,
   selectAlbumPhotos,
   selectAlbumPhotosFilter,
-  selectAlbumTotalPages
+  selectAlbumTotalPages,
+  selectAlbumError
 } from "../../store/album.selectors";
+import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
 
 @Component({
   selector: 'app-album',
@@ -33,34 +28,29 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AlbumComponent implements OnInit {
-  private photosFilter: GetCollectionFilter;
-  pageNum$ = this.store$.select(selectAlbumPageNumber);
-  pagesTotalCount$ = this.store$.select(selectAlbumTotalPages);
-  error: HttpErrorResponse;
+  private readonly store = inject(Store);
+  pageNum = this.store.selectSignal(selectAlbumPageNumber);
+  pagesTotalCount = this.store.selectSignal(selectAlbumTotalPages);
+  error = this.store.selectSignal(selectAlbumError);
 
-  album$ = this.store$.select(selectAlbumAlbum);
-  photos$ = this.store$.select(selectAlbumPhotos);
-  filter$ = this.store$.select(selectAlbumPhotosFilter).pipe(tap(filter => this.photosFilter = filter));
-  isLoading$ = this.store$.select(selectAlbumIsLoading);
-  albumId$ = this.store$.select(selectAlbumAlbumId);
-
-  constructor(
-    private store$: Store,
-  ) {
-  }
+  album = this.store.selectSignal(selectAlbumAlbum);
+  photos = this.store.selectSignal(selectAlbumPhotos);
+  photosFilter = this.store.selectSignal(selectAlbumPhotosFilter);
+  isLoading = this.store.selectSignal(selectAlbumIsLoading);
+  albumId = this.store.selectSignal(selectAlbumAlbumId);
 
   ngOnInit(): void {
-    this.store$.dispatch(init());
+    this.store.dispatch(init());
   }
 
   setFilterExpression($event: Event) {
     const target = ($event.currentTarget) as HTMLInputElement;
     const expression = target.value;
-    const filter: GetCollectionFilter = { ...this.photosFilter, expression};
-    this.store$.dispatch(setFilter({ filter }));
+    const filter: GetCollectionFilter = {...this.photosFilter(), expression};
+    this.store.dispatch(setFilter({filter}));
   }
 
   pageChanged($event: number) {
-    this.store$.dispatch(setPageNum({ pageNum: $event }));
+    this.store.dispatch(setPageNum({pageNum: $event}));
   }
 }

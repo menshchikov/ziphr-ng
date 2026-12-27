@@ -20,12 +20,12 @@ import {
   selectPostsPosts,
   selectPostsTotalPages
 } from "../../store/posts.selectors";
-import { PostsState } from "../../store/posts.reducer";
-import { GetCollectionFilter } from "../../../../services/data.service";
+import {postsFeatureKey, PostsState, initialState} from "../../store/posts.reducer";
 import { Post } from "../../../../model/post";
 import { UtilsModule } from "../../../utils/utils.module";
 import { POSTS_MOCK } from "../../../../mocks/posts.mock";
 import { RouterTestingModule } from "@angular/router/testing";
+import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
 
 describe('PostsComponent', () => {
   let component: PostsComponent;
@@ -43,7 +43,7 @@ describe('PostsComponent', () => {
       declarations: [ PostsComponent ],
       imports: [UtilsModule, RouterTestingModule],
       providers: [
-        provideMockStore()
+        provideMockStore({ initialState: {[postsFeatureKey]:initialState} }),
       ]
     })
     .compileComponents();

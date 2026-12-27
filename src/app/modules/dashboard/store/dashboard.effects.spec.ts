@@ -11,7 +11,6 @@ import {
   DataService
 } from "../../../services/data.service";
 import {
-  cold,
   getTestScheduler,
   hot
 } from "jasmine-marbles";
@@ -70,14 +69,12 @@ describe('DashboardEffects', () => {
 
     const expected = hot('-a', {
       a: {
-        type: '[Dashboard] setData',
-        data: <DashboardState>{
+        type: '[Dashboard] setState',
+        state: <DashboardState>{
           ...initialState,
           albumsCount: 7,
-          isLoading: false,
-          latestPhotos: PHOTOS_MOCK.slice(2,7),
-          error: undefined,
-          latestPosts: POSTS_MOCK.slice(2,7),
+          latestPhotos: PHOTOS_MOCK.slice(2,7).reverse(),
+          latestPosts: POSTS_MOCK.slice(2,7).reverse(),
           photosCount: 7,
           postsCount: 7
         },

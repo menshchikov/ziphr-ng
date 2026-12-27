@@ -1,13 +1,8 @@
 import {
-  Component,
+  Component, inject,
   OnInit
 } from '@angular/core';
-import {
-  GetCollectionFilter,
-} from "../../../../services/data.service";
-import {
-  tap
-} from "rxjs";
+
 import { Store } from "@ngrx/store";
 import {
   init,
@@ -15,12 +10,14 @@ import {
   setPageNum
 } from '../../store/photos.actions';
 import {
+  selectPhotosError,
   selectPhotosFilter,
   selectPhotosIsLoading,
   selectPhotosPageNum,
   selectPhotosPhotos,
   selectPhotosTotalCount
 } from "../../store/photos.selectors";
+import { GetCollectionFilter} from "../../../../model/getCollectionFilter";
 
 @Component({
   selector: 'app-photos',
@@ -28,34 +25,31 @@ import {
   styleUrls: ['./photos.component.scss']
 })
 export class PhotosComponent implements OnInit {
-  filter$ = this.store$.select(selectPhotosFilter).pipe(tap(filter => this.filter = filter))
-  private filter: GetCollectionFilter;
-  isLoading$ = this.store$.select(selectPhotosIsLoading);
-  photos$ = this.store$.select(selectPhotosPhotos);
-  currentPageNum$ = this.store$.select(selectPhotosPageNum);
-  totalCount$ = this.store$.select(selectPhotosTotalCount);
-
-  constructor(
-    private store$: Store,
-  ) { }
+  private readonly store = inject(Store);
+  readonly filter = this.store.selectSignal(selectPhotosFilter);
+  readonly isLoading = this.store.selectSignal(selectPhotosIsLoading);
+  readonly photos = this.store.selectSignal(selectPhotosPhotos);
+  readonly error = this.store.selectSignal(selectPhotosError);
+  readonly currentPageNum = this.store.selectSignal(selectPhotosPageNum);
+  readonly totalCount = this.store.selectSignal(selectPhotosTotalCount);
 
   ngOnInit(): void {
-    this.store$.dispatch(init());
+    this.store.dispatch(init());
   }
 
   setFilterExpression($event: Event) {
     const target = ($event.currentTarget) as HTMLInputElement;
     const expression = target.value;
-    const filter: GetCollectionFilter = { ...this.filter, expression};
-    this.store$.dispatch(setFilter({ filter }));
+    const filter: GetCollectionFilter = { ...this.filter(), expression};
+    this.store.dispatch(setFilter({ filter }));
   }
 
   setFilterField(filterField: string, operator: 'eq'|'ct') {
-    const filter: GetCollectionFilter = { ...this.filter, fieldName: filterField, operator };
-    this.store$.dispatch(setFilter({ filter }));
+    const filter: GetCollectionFilter = { ...this.filter(), fieldName: filterField, operator };
+    this.store.dispatch(setFilter({ filter }));
   }
 
   pageChange($event: number) {
-    this.store$.dispatch(setPageNum({ pageNum: $event }));
+    this.store.dispatch(setPageNum({ pageNum: $event }));
   }
 }

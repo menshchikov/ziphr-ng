@@ -8,7 +8,7 @@
 
   <h1>Posts</h1>
 
-  <div data-ref="filter" class="btn-group me-3" *ngIf="(filter$|async) as filter">
+  <div data-ref="filter" class="btn-group me-3" *ngIf="filter() as filter">
     <input type="text" class="form-control" aria-label="Text input with dropdown button"
            (input)="setFilterExpression($event)"
            [value]="filter.expression">
@@ -26,7 +26,7 @@
   </div>
 
   <div class="my-2">
-    <ng-container *ngIf="(isLoading$|async)===false">
+    <ng-container *ngIf="!isLoading() && !error()">
       <table class="table">
         <thead>
         <tr>
@@ -37,7 +37,7 @@
         </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let post of (posts$|async)">
+        <tr *ngFor="let post of posts()">
           <th scope="row">{{post.id}}</th>
           <td><a class="text-nowrap" [routerLink]="'/users/'+post.userId">User {{post.userId}}</a></td>
           <td>
@@ -48,13 +48,15 @@
         </tbody>
       </table>
 
-      <app-paginator [totalCount]="(pages$|async)" [currentPageNum]="(pageNum$|async)"
+      <app-paginator [totalCount]="pages()" [currentPageNum]="pageNum()"
                      (pageChanged)="pageChanged($event)"></app-paginator>
     </ng-container>
 
-    <div *ngIf="(isLoading$|async)" data-ref="loading" class="spinner-border" role="status">
+    <div *ngIf="isLoading()" data-ref="loading" class="spinner-border" role="status">
       <span class="visually-hidden">Loading...</span>
     </div>
+
+    <app-error-msg *ngIf="error()" [error]="error()"></app-error-msg>
   </div>
 
 </div>

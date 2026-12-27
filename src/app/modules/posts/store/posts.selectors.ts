@@ -25,3 +25,7 @@ export const selectPostsTotalPages = createSelector(
   selectPostsState,
   state => state.totalPages
 )
+export const selectPostsError = createSelector(
+  selectPostsState,
+  state => state.error
+)

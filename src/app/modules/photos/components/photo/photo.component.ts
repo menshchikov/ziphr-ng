@@ -23,20 +23,18 @@ import { HttpErrorResponse } from "@angular/common/http";
 export class PhotoComponent implements OnInit {
 
   public photoIdStr: string;
-  public photo: Photo;
-  public isLoading = false;
-  error: HttpErrorResponse;
+  public photo?: Photo;
+  public isLoading = true;
+  public error?: HttpErrorResponse;
 
   constructor(
     private activatedRoute: ActivatedRoute,
     private dataService: DataService
   ) {
+    this.photoIdStr = this.activatedRoute.snapshot.params['id'];
   }
 
   ngOnInit(): void {
-    this.isLoading = true;
-    this.photoIdStr = this.activatedRoute.snapshot.params['id'];
-
     const photoId = parseInt(this.photoIdStr, 10);
     this.dataService.getPhoto(photoId)
       .pipe(take(1),

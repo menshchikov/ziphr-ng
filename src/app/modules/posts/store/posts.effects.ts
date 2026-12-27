@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import {
   Actions,
   createEffect,
@@ -8,7 +8,7 @@ import {
   getPosts,
   GetPostsType,
   init,
-  initStateFromQueryParams,
+  initStateFromQueryParams, setError,
   setFilter,
   SetFilterType,
   setPageNum,
@@ -16,8 +16,6 @@ import {
 } from "./posts.actions";
 import {
   DataService,
-  GetCollectionParams,
-  PAGE_SIZE,
 } from "../../../services/data.service";
 import {
   catchError,
@@ -31,22 +29,16 @@ import {
   ActivatedRoute,
   Router
 } from "@angular/router";
-import {
-  Store
-} from "@ngrx/store";
-import { initialState } from "../../albums/store/albums.reducer";
+import {GetCollectionParams} from "../../../model/getCollectionFilter";
+import {initialState, POSTS_PAGE_SIZE} from "./posts.reducer";
 
 @Injectable()
 export class PostsEffects {
 
-  constructor(
-    private actions$: Actions,
-    private dataService: DataService,
-    private activatedRoute: ActivatedRoute,
-    private router: Router,
-    private store$: Store,
-  ) {
-  }
+    private readonly actions$= inject(Actions);
+    private readonly dataService= inject(DataService);
+    private readonly activatedRoute= inject(ActivatedRoute);
+    private readonly router= inject(Router);
 
   $init = createEffect(() => {
     return this.actions$.pipe(
@@ -82,8 +74,8 @@ export class PostsEffects {
       }),
       switchMap(({ getCollectionParams }) => {
         return this.dataService.getPosts(getCollectionParams).pipe(
-          map((postsCollection) => setPosts({ postsCollection, error: undefined })),
-          catchError(err => of(setPosts({ postsCollection: undefined, error: err })))
+          map((postsCollection) => setPosts({ postsCollection})),
+          catchError(err => of(setError({  error: err })))
         )
       })
     )
@@ -95,7 +87,7 @@ export class PostsEffects {
       debounceTime(400),
       map((action: SetFilterType) => {
         const getCollectionParams: GetCollectionParams = {
-          pageSize: PAGE_SIZE,
+          pageSize: POSTS_PAGE_SIZE,
           pageNumber: 0,
           filters: [action.filter]
         }

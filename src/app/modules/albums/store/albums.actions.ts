@@ -4,13 +4,12 @@ import {
   props
 } from '@ngrx/store';
 import {
-  Collection,
-  GetCollectionFilter,
-  GetCollectionParams
+  Collection
 } from "../../../services/data.service";
 import {
   AlbumWithPhotos
 } from "../../../model/album";
+import {GetCollectionFilter, GetCollectionParams} from "../../../model/getCollectionFilter";
 
 export const init = createAction(
   '[Albums] init',
@@ -23,7 +22,7 @@ export const getAlbumsWithPhotos = createAction(
 
 export const setAlbumsWithPhotos = createAction(
   '[Albums] setAlbumsWithPhotos',
-  props<{ collection: Collection<AlbumWithPhotos>, error: Error }>()
+  props<{ collection: Collection<AlbumWithPhotos> }>()
 );
 
 export const setFilter = createAction(
@@ -39,6 +38,10 @@ export const setPageNum = createAction(
 export const initStateFromQueryParams = createAction(
   '[Albums] initStateFromQueryParams',
   props<{ getCollectionParams: GetCollectionParams}>()
+)
+export const setError = createAction(
+  '[Albums] setError',
+  props<{ error: Error}>()
 )
 
 type ExtractActionPayloadType<Type> = (Type extends ActionCreator<any, infer V> ? V : never) extends (p: infer T) => infer T & any ? T : never

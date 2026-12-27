@@ -1,12 +1,12 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { PhotosComponent } from './photos.component';
-import { RouterTestingModule } from "@angular/router/testing";
-import { DataService } from "../../../../services/data.service";
-import { HttpClientTestingModule } from "@angular/common/http/testing";
-import { UtilsModule } from "../../../utils/utils.module";
-import { provideMockStore } from "@ngrx/store/testing";
-import { initialState } from "../../store/photos.reducer";
+import {PhotosComponent} from './photos.component';
+import {RouterTestingModule} from "@angular/router/testing";
+import {DataService} from "../../../../services/data.service";
+import {HttpClientTestingModule} from "@angular/common/http/testing";
+import {UtilsModule} from "../../../utils/utils.module";
+import {provideMockStore} from "@ngrx/store/testing";
+import {initialState, photosFeatureKey} from "../../store/photos.reducer";
 
 describe('PhotosComponent', () => {
   let component: PhotosComponent;
@@ -22,10 +22,10 @@ describe('PhotosComponent', () => {
       ],
       providers: [
         DataService,
-        provideMockStore({ initialState: initialState }),
+        provideMockStore({initialState: {[photosFeatureKey]: initialState}}),
       ],
     })
-    .compileComponents();
+      .compileComponents();
   });
 
   beforeEach(() => {

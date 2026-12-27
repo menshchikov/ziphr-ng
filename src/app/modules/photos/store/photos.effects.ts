@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType, concatLatestFrom } from '@ngrx/effects';
 
 import {
@@ -9,12 +9,13 @@ import {
   tap,
   debounceTime,
 } from 'rxjs';
+import {GetCollectionParams} from "../../../model/getCollectionFilter";
 
 import * as PhotosActions from './photos.actions';
 import {
   Collection,
   DataService,
-  GetCollectionParams,
+
 } from "../../../services/data.service";
 import { Photo } from "../../../model/photo";
 import {
@@ -28,16 +29,14 @@ import {
   SetPageNumType
 } from "./photos.actions";
 import { PHOTOS_PAGE_SIZE } from "./photos.reducer";
-import { initialState } from "../../albums/store/albums.reducer";
+import {initialState} from "./photos.reducer";
 
 @Injectable()
 export class PhotosEffects {
-  constructor(
-    private actions$: Actions,
-    private dataService: DataService,
-    private router: Router,
-    private store$: Store,
-  ) {}
+    private actions$ = inject(Actions);
+    private dataService = inject (DataService);
+    private router = inject( Router);
+    private store$ = inject( Store);
 
   init$ = createEffect(() => {
     return this.actions$.pipe(
@@ -77,8 +76,7 @@ export class PhotosEffects {
       switchMap(action => {
         return this.dataService.getPhotos(action.getCollectionParams).pipe(
           map((result:Collection<Photo> )=> PhotosActions.setPhotos({photosCollection: result, error: undefined})),
-          catchError(err => of(PhotosActions.setPhotos({photosCollection: undefined, error: err}))
-          )
+          catchError(err => of(PhotosActions.setError({error: err})))
         )
       }),
     );

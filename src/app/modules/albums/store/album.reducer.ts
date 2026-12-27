@@ -8,19 +8,17 @@ import {
   setFilter,
   setPageNum,
   setPhotos,
+  setError
 } from "./album.actions";
 import {
   Album,
 } from "../../../model/album";
-import {
-  GetCollectionFilter,
-} from "../../../services/data.service";
 import { Photo } from "../../../model/photo";
-import { HttpErrorResponse } from "@angular/common/http";
+import {GetCollectionFilter} from "../../../model/getCollectionFilter";
 
 export const albumFeatureKey = 'album';
 
-export const PHOTOS_PAGE_SIZE = 8;
+export const ALBUM_PHOTOS_PAGE_SIZE = 8;
 
 export interface AlbumState {
   isAlbumLoading: boolean,
@@ -31,12 +29,12 @@ export interface AlbumState {
   photosFilter: GetCollectionFilter,
   totalCount: number,
   currentPageNum: number,
-  error: HttpErrorResponse,
+  error?: Error,
 }
 
 export const initialState: AlbumState = {
-  isAlbumLoading: false,
-  isPhotosLoading: false,
+  isAlbumLoading: true,
+  isPhotosLoading: true,
   albumId: 0,
   album: undefined,
   photos: [],
@@ -48,50 +46,49 @@ export const initialState: AlbumState = {
 
 export const albumReducer = createReducer(
   initialState,
-  on(init,(state ) => ({
+  on(init,(state ): AlbumState => ({
     ...state,
-    isAlbumLoading: true,
-    isPhotosLoading: true,
-    error: undefined,
   })),
-  on(setFilter, (state, action) => ({
+  on(setFilter, (state, action): AlbumState => ({
     ...state,
     photosFilter: action.filter,
     currentPageNum: 0,
   })),
-  on(setPageNum, (state, { pageNum}) => ({
+  on(setPageNum, (state, { pageNum}): AlbumState => ({
     ...state,
     currentPageNum: pageNum,
   })),
-  on(getAlbum, (state, action) => ({
+  on(getAlbum, (state, action): AlbumState => ({
     ...state,
     albumId: action.albumId,
     album: undefined,
     error: undefined,
     isAlbumLoading: true,
   })),
-  on(setAlbum, (state, action) => ({
+  on(setAlbum, (state, action): AlbumState => ({
     ...state,
     album: action.album,
-    error: action.error,
     isAlbumLoading: false,
   })),
-  on(getPhotos, (state, action) => ({
+  on(getPhotos, (state, action): AlbumState => ({
     ...state,
     photos: undefined,
     error: undefined,
     isPhotosLoading: true,
   })),
-  on(setPhotos, (state, action) => ({
+  on(setPhotos, (state, action): AlbumState => ({
     ...state,
     photos: action.photos.items,
-    totalCount: Math.ceil(action.photos.count / PHOTOS_PAGE_SIZE),
-    error: action.error,
+    totalCount: Math.ceil(action.photos.count / ALBUM_PHOTOS_PAGE_SIZE),
     isPhotosLoading: false,
   })),
-  on(initStateFromQueryParams, (state, action) => ({
+  on(setError, (state, action): AlbumState => ({
+    ...state,
+    error: action.error,
+  })),
+  on(initStateFromQueryParams, (state, action): AlbumState => ({
     ...state,
     photosFilter: action.getCollectionParams?.filters[0],
-    pageNumber: action.getCollectionParams.pageNumber,
+    currentPageNum: action.getCollectionParams.pageNumber,
   }))
 );
