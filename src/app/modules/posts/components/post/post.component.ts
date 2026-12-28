@@ -5,13 +5,13 @@ import {
   take
 } from "rxjs";
 import {HttpErrorResponse} from "@angular/common/http";
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, inject} from '@angular/core';
 import {ActivatedRoute, RouterLink} from "@angular/router";
-import {NgIf} from '@angular/common';
 import {Post} from "../../../../model/post";
 import {DataService} from "../../../../services/data.service";
 import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.component';
 import {NotFoundComponent} from '../../../utils/components/not-found/not-found.component';
+import {LoadingSpinnerComponent} from "../../../utils/components/loading-spinner/loading-spinner.component";
 
 @Component({
   selector: 'app-post',
@@ -20,25 +20,21 @@ import {NotFoundComponent} from '../../../utils/components/not-found/not-found.c
   standalone: true,
   imports: [
     RouterLink,
-    NgIf,
     NotFoundComponent,
-    ErrorMsgComponent
+    ErrorMsgComponent,
+    LoadingSpinnerComponent
   ]
 })
 export class PostComponent implements OnInit {
   public postId = '';
   public post: Post | undefined;
-  public isLoading = false;
+  public isLoading = true;
   public error: HttpErrorResponse;
 
-  constructor(
-    private activatedRoute: ActivatedRoute,
-    private dataService: DataService,
-  ) {
-  }
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly dataService = inject(DataService);
 
   ngOnInit(): void {
-    this.isLoading = true;
     this.postId = this.activatedRoute.snapshot.params['id'];
 
     const postId = parseInt(this.postId, 10);

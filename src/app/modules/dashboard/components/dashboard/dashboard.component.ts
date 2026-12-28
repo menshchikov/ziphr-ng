@@ -5,7 +5,6 @@ import {
   OnInit, inject
 } from '@angular/core';
 import {RouterLink} from '@angular/router';
-import {NgIf, NgFor} from '@angular/common';
 import {Store} from "@ngrx/store";
 import {init} from "../../store/dashboard.actions";
 import {
@@ -13,6 +12,7 @@ import {
   selectDashboardState
 } from "../../store/dashboard.selectors";
 import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.component';
+import {LoadingSpinnerComponent} from "../../../utils/components/loading-spinner/loading-spinner.component";
 
 @Component({
   selector: 'app-dashboard',
@@ -21,10 +21,9 @@ import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.c
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
-    NgIf,
     ErrorMsgComponent,
-    NgFor,
     RouterLink,
+    LoadingSpinnerComponent,
   ],
 })
 export class DashboardComponent implements OnInit {

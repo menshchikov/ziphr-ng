@@ -22,8 +22,8 @@ import {
 import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
 import { PaginatorComponent } from '../../../utils/components/paginator/paginator.component';
 import { ErrorMsgComponent } from '../../../utils/components/error-msg/error-msg.component';
-import { NgIf, NgFor } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import {LoadingSpinnerComponent} from "../../../utils/components/loading-spinner/loading-spinner.component";
 
 @Component({
     selector: 'app-album',
@@ -31,13 +31,12 @@ import { RouterLink } from '@angular/router';
     styleUrls: ['./album.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
-    imports: [
-        RouterLink,
-        NgIf,
-        ErrorMsgComponent,
-        NgFor,
-        PaginatorComponent,
-    ],
+  imports: [
+    RouterLink,
+    ErrorMsgComponent,
+    PaginatorComponent,
+    LoadingSpinnerComponent,
+  ],
 })
 export class AlbumComponent implements OnInit {
   private readonly store = inject(Store);

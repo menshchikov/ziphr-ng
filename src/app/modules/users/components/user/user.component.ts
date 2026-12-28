@@ -8,7 +8,6 @@ import {
   take
 } from "rxjs";
 import {HttpErrorResponse} from "@angular/common/http";
-import {NgIf, NgFor} from '@angular/common';
 import {GetCollectionParams} from "../../../../model/getCollectionFilter";
 import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.component';
 import {NotFoundComponent} from '../../../utils/components/not-found/not-found.component';
@@ -16,6 +15,7 @@ import {User,} from "../../../../model/user";
 import {Album,} from "../../../../model/album";
 import {Post} from "../../../../model/post";
 import {DataService} from "../../../../services/data.service";
+import {LoadingSpinnerComponent} from "../../../utils/components/loading-spinner/loading-spinner.component";
 
 @Component({
   selector: 'app-user',
@@ -23,11 +23,10 @@ import {DataService} from "../../../../services/data.service";
   styleUrls: ['./user.component.scss'],
   standalone: true,
   imports: [
-    NgIf,
-    NgFor,
     RouterLink,
     NotFoundComponent,
-    ErrorMsgComponent
+    ErrorMsgComponent,
+    LoadingSpinnerComponent
   ]
 })
 export class UserComponent implements OnInit {
