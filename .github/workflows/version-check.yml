@@ -1,0 +1,40 @@
+
+name: Version Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  version-check:
+    name: Check application version
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Compare application versions
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          BASE_VERSION=$(git show "$BASE_SHA:package.json" | jq -r '.version // empty')
+          HEAD_VERSION=$(git show "$HEAD_SHA:package.json" | jq -r '.version // empty')
+
+          echo "Base version: $BASE_VERSION"
+          echo "PR version: $HEAD_VERSION"
+
+          if [ -z "$BASE_VERSION" ] || [ -z "$HEAD_VERSION" ]; then
+            echo "::error::Unable to read application version from package.json"
+            exit 1
+          fi
+
+          if [ "$BASE_VERSION" = "$HEAD_VERSION" ]; then
+            echo "::error::Application version has not been changed!"
+            exit 1
+          fi
+
+          echo "Version changed successfully: $BASE_VERSION -> $HEAD_VERSION"
