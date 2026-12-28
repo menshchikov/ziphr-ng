@@ -1,10 +1,10 @@
 {
   "name": "ziphr-ng",
-  "version": "1.10.1-ng17.0",
+  "version": "1.10.2-ng17.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --watch",
-    "build": "ng build",
+    "build": "node scripts/inject-version.js && ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false",
     "lint": "ng lint"
