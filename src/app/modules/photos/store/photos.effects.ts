@@ -1,6 +1,8 @@
-import { Injectable, inject } from '@angular/core';
-import { Actions, createEffect, ofType, concatLatestFrom } from '@ngrx/effects';
-
+import {Params, Router} from "@angular/router";
+import {Store} from "@ngrx/store";
+import {Injectable, inject} from '@angular/core';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
+import {concatLatestFrom} from '@ngrx/operators';
 import {
   switchMap,
   map,
@@ -10,33 +12,20 @@ import {
   debounceTime,
 } from 'rxjs';
 import {GetCollectionParams} from "../../../model/getCollectionFilter";
-
 import * as PhotosActions from './photos.actions';
-import {
-  Collection,
-  DataService,
-
-} from "../../../services/data.service";
-import { Photo } from "../../../model/photo";
-import {
-  Params,
-  Router
-} from "@angular/router";
-import { Store } from "@ngrx/store";
-import { selectQueryParams } from "../../../store/app.selector";
-import {
-  setPageNum,
-  SetPageNumType
-} from "./photos.actions";
-import { PHOTOS_PAGE_SIZE } from "./photos.reducer";
+import {Collection, DataService,} from "../../../services/data.service";
+import {Photo} from "../../../model/photo";
+import {selectQueryParams} from "../../../store/app.selector";
+import {setPageNum, SetPageNumType} from "./photos.actions";
+import {PHOTOS_PAGE_SIZE} from "./photos.reducer";
 import {initialState} from "./photos.reducer";
 
 @Injectable()
 export class PhotosEffects {
-    private actions$ = inject(Actions);
-    private dataService = inject (DataService);
-    private router = inject( Router);
-    private store$ = inject( Store);
+  private actions$ = inject(Actions);
+  private dataService = inject(DataService);
+  private router = inject(Router);
+  private store$ = inject(Store);
 
   init$ = createEffect(() => {
     return this.actions$.pipe(
@@ -50,8 +39,8 @@ export class PhotosEffects {
           getCollectionParams.filters = [initialState.filter];
         }
         return [
-          PhotosActions.getPhotos({ getCollectionParams }),
-          PhotosActions.initStateFromQueryParams({ getCollectionParams }),
+          PhotosActions.getPhotos({getCollectionParams}),
+          PhotosActions.initStateFromQueryParams({getCollectionParams}),
         ]
       })
     );
@@ -75,7 +64,7 @@ export class PhotosEffects {
       }),
       switchMap(action => {
         return this.dataService.getPhotos(action.getCollectionParams).pipe(
-          map((result:Collection<Photo> )=> PhotosActions.setPhotos({photosCollection: result, error: undefined})),
+          map((result: Collection<Photo>) => PhotosActions.setPhotos({photosCollection: result, error: undefined})),
           catchError(err => of(PhotosActions.setError({error: err})))
         )
       }),
@@ -92,7 +81,7 @@ export class PhotosEffects {
           pageNumber: 0,
           filters: [action.filter]
         }
-        return PhotosActions.getPhotos({ getCollectionParams });
+        return PhotosActions.getPhotos({getCollectionParams});
       })
     );
   });
@@ -101,8 +90,8 @@ export class PhotosEffects {
     return this.actions$.pipe(
       ofType(setPageNum.type),
       concatLatestFrom(() => this.store$.select(selectQueryParams)),
-      map(([action, queryParams]:[SetPageNumType, Params]) => {
-        const getCollectionParams= this.dataService.parseQueryParamsToCollectionParams(queryParams);
+      map(([action, queryParams]: [SetPageNumType, Params]) => {
+        const getCollectionParams = this.dataService.parseQueryParamsToCollectionParams(queryParams);
         getCollectionParams.pageNumber = action.pageNum;
         getCollectionParams.pageSize = PHOTOS_PAGE_SIZE;
         return PhotosActions.getPhotos({getCollectionParams})

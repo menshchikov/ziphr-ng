@@ -8,7 +8,7 @@ import {
   take
 } from "rxjs";
 import {HttpErrorResponse} from "@angular/common/http";
-import {GetCollectioanParams} from "../../../../model/getCollectionFilter";
+import {GetCollectionParams} from "../../../../model/getCollectionFilter";
 import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.component';
 import {NotFoundComponent} from '../../../utils/components/not-found/not-found.component';
 import {User,} from "../../../../model/user";

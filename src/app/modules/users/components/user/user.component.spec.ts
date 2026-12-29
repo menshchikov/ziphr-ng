@@ -1,8 +1,10 @@
+import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {provideRouter} from "@angular/router";
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {provideHttpClientTesting} from "@angular/common/http/testing";
 import {UserComponent} from './user.component';
 import {DataService} from "../../../../services/data.service";
-import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
+import {APP_ROUTES} from "../../../../app.routes";
 
 describe('UserComponent', () => {
   let component: UserComponent;
@@ -14,7 +16,8 @@ describe('UserComponent', () => {
       providers: [
         DataService,
         provideHttpClient(withInterceptorsFromDi()),
-        provideHttpClientTesting()
+        provideHttpClientTesting(),
+        provideRouter(APP_ROUTES),
       ]
     })
       .compileComponents();
