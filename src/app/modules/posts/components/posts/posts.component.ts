@@ -5,7 +5,6 @@ import {
   NgbDropdownButtonItem,
   NgbDropdownItem
 } from '@ng-bootstrap/ng-bootstrap';
-import {NgIf, NgFor} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {
   ChangeDetectionStrategy,
@@ -28,6 +27,7 @@ import {
 } from "../../store/posts.selectors";
 import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.component';
 import {PaginatorComponent} from '../../../utils/components/paginator/paginator.component';
+import {LoadingSpinnerComponent} from "../../../utils/components/loading-spinner/loading-spinner.component";
 
 @Component({
   selector: 'app-posts',
@@ -37,15 +37,14 @@ import {PaginatorComponent} from '../../../utils/components/paginator/paginator.
   standalone: true,
   imports: [
     RouterLink,
-    NgIf,
     NgbDropdown,
     NgbDropdownToggle,
     NgbDropdownMenu,
     NgbDropdownButtonItem,
     NgbDropdownItem,
-    NgFor,
     PaginatorComponent,
-    ErrorMsgComponent
+    ErrorMsgComponent,
+    LoadingSpinnerComponent
   ]
 })
 export class PostsComponent implements OnInit {

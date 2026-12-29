@@ -1,4 +1,3 @@
-import {NgIf} from '@angular/common';
 import {Component, OnInit, inject} from '@angular/core';
 import {ActivatedRoute, RouterLink} from "@angular/router";
 import {
@@ -12,13 +11,14 @@ import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.c
 import {NotFoundComponent} from '../../../utils/components/not-found/not-found.component';
 import {Photo,} from "../../../../model/photo";
 import {DataService} from "../../../../services/data.service";
+import {LoadingSpinnerComponent} from "../../../utils/components/loading-spinner/loading-spinner.component";
 
 @Component({
   selector: 'app-photo',
   templateUrl: './photo.component.html',
   styleUrls: ['./photo.component.scss'],
   standalone: true,
-  imports: [RouterLink, NgIf, NotFoundComponent, ErrorMsgComponent]
+  imports: [RouterLink, NotFoundComponent, ErrorMsgComponent, LoadingSpinnerComponent]
 })
 export class PhotoComponent implements OnInit {
   photoIdStr: string;

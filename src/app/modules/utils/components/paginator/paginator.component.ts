@@ -7,7 +7,6 @@ import {
   Output,
   SimpleChanges
 } from '@angular/core';
-import {NgIf, NgClass, NgFor} from '@angular/common';
 
 @Component({
   selector: 'app-paginator',
@@ -15,7 +14,6 @@ import {NgIf, NgClass, NgFor} from '@angular/common';
   styleUrls: ['./paginator.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [NgIf, NgClass, NgFor]
 })
 export class PaginatorComponent implements OnChanges {
   @Input() totalCount: number;

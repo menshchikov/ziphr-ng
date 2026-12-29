@@ -3,41 +3,47 @@
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
       <li class="breadcrumb-item"><a routerLink="/albums">Albums</a></li>
-      <li class="breadcrumb-item active" aria-current="page">{{albumId()}}</li>
+      <li class="breadcrumb-item active" aria-current="page">{{ albumId() }}</li>
     </ol>
   </nav>
 
-  <div *ngIf="error() as err">
-<!--    <app-not-found *ngIf="err.status === 404"></app-not-found>-->
-    <app-error-msg [error]="err"></app-error-msg>
-  </div>
+  @if (error()) {
+    <app-error-msg [error]="error()"/>
+  }
 
-  <div *ngIf="!error()">
+  @if (photosFilter()) {
     <input type="text" class="form-control w-25" placeholder="Search"
-           *ngIf="photosFilter() as filter"
-              (input)="setFilterExpression($event)"
-              [value]="filter.expression">
+           (input)="setFilterExpression($event)"
+           [value]="photosFilter().expression">
+  }
 
+  @if (isLoading()) {
+    <app-loading-spinner/>
+  }
+
+  @if (!isLoading() && !error()) {
     <div>
-      <div *ngIf="!isLoading()">
-        <h2>{{album()?.title}}</h2>
-
-        <div class="row">
-          <div *ngFor="let photo of photos()" class="col-sm-12 col-md-3 col-xxl-2 py-1">
-            <div>
-              <img [src]="photo.thumbnailUrl" class="img-thumbnail">
-              <div class="bg-light text-truncate"><a [routerLink]="'/photos/'+photo.id">{{photo.title}}</a></div>
+      <h2>{{ album()?.title }}</h2>
+      <div class="row">
+        @for (photo of photos(); track photo) {
+          <div class="col-sm-12 col-md-3 col-xxl-2 py-1">
+            <img [src]="photo.thumbnailUrl" class="img-thumbnail" alt="thumbnail">
+            <div class="bg-light text-truncate">
+              <a [routerLink]="'/photos/'+photo.id">{{ photo.title }}</a>
             </div>
           </div>
-        </div>
+        } @empty {
+          <div>No photos</div>
+        }
 
-        <app-paginator [totalCount]="pagesTotalCount()" [currentPageNum]="pageNum()"
-                       (pageChanged)="pageChanged($event)"></app-paginator>
+        <app-paginator
+          [totalCount]="pagesTotalCount()"
+          [currentPageNum]="pageNum()"
+          (pageChanged)="pageChanged($event)"
+        />
 
-      </div>
-      <div *ngIf="isLoading()" class="spinner-border m-2" role="status">
-        <span class="visually-hidden">Loading...</span>
       </div>
     </div>
-  </div>
+  }
+
 </div>

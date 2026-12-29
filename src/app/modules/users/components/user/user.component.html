@@ -1,17 +1,16 @@
-<ng-container *ngIf="user">
-
+@if (user) {
   <div class="px-5 py-3 bg-primary text-white">
-    <h1>{{user.name}}</h1>
+    <h1>{{ user.name }}</h1>
     <div class="text-light">
-      <span>{{'@'}}{{user.username}}</span>
+      <span>{{ '@' }}{{ user.username }}</span>
       &mdash;
-      <span>{{user.email}}</span>
+      <span>{{ user.email }}</span>
       &mdash;
-      <span>{{user.website}}</span>
+      <span>{{ user.website }}</span>
       &mdash;
-      <span>{{user.company.name}}</span>
+      <span>{{ user.company.name }}</span>
       &mdash;
-      <span>{{user.address.city}}</span>
+      <span>{{ user.address.city }}</span>
     </div>
   </div>
 
@@ -21,8 +20,10 @@
       <div class="card">
         <div class="card-header">Albums</div>
         <div class="card-body">
-          <div *ngFor="let album of albums"  class=" text-truncate overflow-hidden py-1">
-            <a  [routerLink]="'/albums/'+album.id">{{album.title}}</a></div>
+          @for (album of albums; track album.id) {
+            <div class=" text-truncate overflow-hidden py-1">
+              <a [routerLink]="'/albums/'+album.id">{{ album.title }}</a></div>
+          }
         </div>
       </div>
     </div>
@@ -31,22 +32,25 @@
       <div class="card">
         <div class="card-header">Posts</div>
         <div class="card-body ">
-            <div *ngFor="let post of posts" class="text-truncate overflow-hidden py-1">
-              <div><a [routerLink]="'/posts/'+post.id">{{post.title}}</a></div>
-              <div>{{post.body}}</div>
+          @for (post of posts; track post.id) {
+            <div class="text-truncate overflow-hidden py-1">
+              <div><a [routerLink]="'/posts/'+post.id">{{ post.title }}</a></div>
+              <div>{{ post.body }}</div>
             </div>
+          }
         </div>
       </div>
     </div>
   </div>
+}
 
-</ng-container>
+@if (isLoading) {
+  <app-loading-spinner/>
+}
 
-<div *ngIf="isLoading" class="spinner-border m-2" role="status">
-  <span class="visually-hidden">Loading...</span>
-</div>
-
-<div *ngIf="error">
-  <app-not-found *ngIf="error.status === 404"></app-not-found>
-  <app-error-msg *ngIf="error.status !== 404" [error]="error"></app-error-msg>
-</div>
+@if (error && error.status === 404) {
+  <app-not-found/>
+}
+@if (error && error.status !== 404) {
+  <app-error-msg [error]="error"/>
+}

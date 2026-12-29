@@ -7,7 +7,6 @@ import {
   NgbDropdownButtonItem,
   NgbDropdownItem
 } from '@ng-bootstrap/ng-bootstrap';
-import {NgIf, NgFor} from '@angular/common';
 import {RouterLink} from '@angular/router';
 import {
   init,
@@ -25,22 +24,23 @@ import {
 import {GetCollectionFilter} from "../../../../model/getCollectionFilter";
 import {ErrorMsgComponent} from '../../../utils/components/error-msg/error-msg.component';
 import {PaginatorComponent} from '../../../utils/components/paginator/paginator.component';
+import {LoadingSpinnerComponent} from "../../../utils/components/loading-spinner/loading-spinner.component";
 
 @Component({
   selector: 'app-photos',
   templateUrl: './photos.component.html',
   styleUrls: ['./photos.component.scss'],
   standalone: true,
-  imports: [RouterLink,
-    NgIf,
+  imports: [
+    RouterLink,
     NgbDropdown,
     NgbDropdownToggle,
     NgbDropdownMenu,
     NgbDropdownButtonItem,
     NgbDropdownItem,
-    NgFor,
     PaginatorComponent,
-    ErrorMsgComponent
+    ErrorMsgComponent,
+    LoadingSpinnerComponent
   ]
 })
 export class PhotosComponent implements OnInit {

@@ -3,18 +3,25 @@
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
       <li class="breadcrumb-item"><a routerLink="/posts">Posts</a></li>
-      <li class="breadcrumb-item active" aria-current="page">{{postId}}</li>
+      <li class="breadcrumb-item active" aria-current="page">{{ postId }}</li>
     </ol>
   </nav>
-  <div *ngIf="post">
-    <h2>{{post.title}}</h2>
-    <p>{{post.body}}</p>
-  </div>
-  <div *ngIf="isLoading" class="spinner-border" role="status">
-    <span class="visually-hidden">Loading...</span>
-  </div>
-  <div *ngIf="error">
-    <app-not-found *ngIf="error.status === 404"></app-not-found>
-    <app-error-msg *ngIf="error.status !== 404" [error]="error"></app-error-msg>
-  </div>
+
+  @if (post) {
+    <div>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.body }}</p>
+    </div>
+  }
+
+  @if (isLoading) {
+    <app-loading-spinner/>
+  }
+
+  @if (error && error.status === 404) {
+    <app-not-found/>
+  }
+  @if (error && error.status !== 404) {
+    <app-error-msg [error]="error"/>
+  }
 </div>

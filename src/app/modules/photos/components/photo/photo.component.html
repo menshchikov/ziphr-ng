@@ -3,19 +3,28 @@
     <ol class="breadcrumb">
       <li class="breadcrumb-item"><a routerLink="/dashboard">Dashboard</a></li>
       <li class="breadcrumb-item"><a routerLink="/photos">Photos</a></li>
-      <li class="breadcrumb-item active" aria-current="page">{{photoIdStr}}</li>
+      <li class="breadcrumb-item active" aria-current="page">{{ photoIdStr }}</li>
     </ol>
   </nav>
-  <div *ngIf="photo">
-    <h2>{{photo.title}}</h2>
-    <div><a [routerLink]="'/albums/'+photo.albumId">View Album</a></div>
-    <div class="d-flex justify-content-center"><img [src]="photo.url" class="img-fluid"></div>
-  </div>
-  <div *ngIf="isLoading" class="spinner-border my-2" role="status">
-    <span class="visually-hidden">Loading...</span>
-  </div>
-  <div *ngIf="error">
-    <app-not-found *ngIf="error.status === 404"></app-not-found>
-    <app-error-msg *ngIf="error.status !== 404" [error]="error"></app-error-msg>
-  </div>
+
+  @if (photo) {
+    <div>
+      <h2>{{ photo.title }}</h2>
+      <div><a [routerLink]="'/albums/'+photo.albumId">View Album</a></div>
+      <div class="d-flex justify-content-center">
+        <img [src]="photo.url" class="img-fluid" alt="photo">
+      </div>
+    </div>
+  }
+
+  @if (isLoading) {
+    <app-loading-spinner/>
+  }
+
+  @if (error && error.status === 404) {
+    <app-not-found/>
+  }
+  @if (error && error.status !== 404) {
+    <app-error-msg [error]="error"/>
+  }
 </div>

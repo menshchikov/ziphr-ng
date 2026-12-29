@@ -1,66 +1,66 @@
-<div class="px-5 py-3 bg-dark text-white"
-     data-ref="header"
->
+<div class="px-5 py-3 bg-dark text-white" data-ref="header">
   Welcome to
   <h1>My App</h1>
 </div>
 
-<div class="container-md" >
+<div class="container-md">
 
-  <div *ngIf="isLoading()"
-       data-ref="loading-indicator"
-       class="spinner-border m-2"
-       role="status">
-    <span class="visually-hidden">Loading...</span>
-  </div>
+  @if (isLoading()) {
+    <app-loading-spinner/>
+  }
 
-  <app-error-msg *ngIf="error()" [error]="error()"></app-error-msg>
+  @if (error()) {
+    <app-error-msg [error]="error()"/>
+  }
 
-  <div class="row" *ngIf="!isLoading() && !error()">
+  @if (!isLoading() && !error()) {
+    <div class="row">
 
-    <div class="col-lg-4 col-md-6 p-2">
-      <div data-ref="statistics-card" class="card">
-        <div class="card-header">Statistics</div>
-        <div class="card-body">
-          <div class="row text-nowrap">
-            <div class="col"><span data-ref="posts-count" class="count">{{state().postsCount}}</span> Posts</div>
-            <div class="col"><span data-ref="albums-count" class="count">{{state().albumsCount}}</span> Albums</div>
-            <div class="col"><span data-ref="photos-count" class="count">{{state().photosCount}}</span> Photos</div>
+      <div class="col-lg-4 col-md-6 p-2">
+        <div data-ref="statistics-card" class="card">
+          <div class="card-header">Statistics</div>
+          <div class="card-body">
+            <div class="row text-nowrap">
+              <div class="col"><span data-ref="posts-count" class="count">{{ state().postsCount }}</span> Posts</div>
+              <div class="col"><span data-ref="albums-count" class="count">{{ state().albumsCount }}</span> Albums</div>
+              <div class="col"><span data-ref="photos-count" class="count">{{ state().photosCount }}</span> Photos</div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="col-lg-4 col-md-6 p-2">
-      <div data-ref="posts-card" class="card">
-        <div class="card-header">Latest Posts</div>
-        <div class="card-body">
-          <div *ngFor="let post of state().latestPosts"
-               class="text-truncate overflow-hidden py-1"
-          >
-            <a [routerLink]="'/posts/'+post.id">{{post.title}}</a>
-            <div class="text-truncate overflow-hidden">{{post.body}}</div>
+      <div class="col-lg-4 col-md-6 p-2">
+        <div data-ref="posts-card" class="card">
+          <div class="card-header">Latest Posts</div>
+          <div class="card-body">
+            @for (post of state().latestPosts; track post.id) {
+              <div class="text-truncate overflow-hidden py-1">
+                <a [routerLink]="'/posts/'+post.id">{{ post.title }}</a>
+                <div class="text-truncate overflow-hidden">{{ post.body }}</div>
+              </div>
+            }
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="col-lg-4 col-md-6 p-2">
-      <div data-ref="photos-card" class="card">
-        <div class="card-header">Recent Photos</div>
-        <div class="card-body">
-          <div class="row">
-            <div *ngFor="let photo of state().latestPhotos"
-                 class="col-4 p-3">
-              <img [src]="photo.thumbnailUrl" class="img-thumbnail" alt="photo thumbnail">
-              <div class="text-truncate overflow-hidden bg-light">
-                <a [routerLink]="'/photos/'+photo.id">{{photo.title}}</a></div>
+      <div class="col-lg-4 col-md-6 p-2">
+        <div data-ref="photos-card" class="card">
+          <div class="card-header">Recent Photos</div>
+          <div class="card-body">
+            <div class="row">
+              @for (photo of state().latestPhotos; track photo.id) {
+                <div class="col-4 p-3">
+                  <img [src]="photo.thumbnailUrl" class="img-thumbnail" alt="photo thumbnail">
+                  <div class="text-truncate overflow-hidden bg-light">
+                    <a [routerLink]="'/photos/'+photo.id">{{ photo.title }}</a></div>
+                </div>
+              }
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  }
 
 </div>
 

@@ -67,7 +67,7 @@ describe('DashboardComponent', () => {
     fixture.detectChanges();
     fixture.whenStable().then(() => {
       const el = fixture.nativeElement as HTMLElement;
-      expect(el.querySelector('[data-ref="loading-indicator"]')).not.toBeNull();
+      expect(el.querySelector('[data-ref="loading"]')).not.toBeNull();
       expect(el.querySelector('[data-ref="header"]')).not.toBeNull();
       expect(el.querySelector('app-error-msg')).toBeNull();
       expect(el.querySelector('[data-ref="statistics-card"]')).toBeNull();
@@ -92,7 +92,7 @@ describe('DashboardComponent', () => {
     fixture.detectChanges();
     fixture.whenStable().then(() => {
       const el = fixture.nativeElement as HTMLElement;
-      expect(el.querySelector('[data-ref="loading-indicator"]')).toBeNull();
+      expect(el.querySelector('[data-ref="loading"]')).toBeNull();
       expect(el.querySelector('[data-ref="header"]')).not.toBeNull();
       expect(el.querySelector('app-error-msg')).not.toBeNull();
       expect(el.querySelector('[data-ref="statistics-card"]')).toBeNull();
@@ -117,7 +117,7 @@ describe('DashboardComponent', () => {
     fixture.detectChanges();
     fixture.whenStable().then(() => {
       const el = fixture.nativeElement as HTMLElement;
-      expect(el.querySelector('[data-ref="loading-indicator"]')).toBeNull();
+      expect(el.querySelector('[data-ref="loading"]')).toBeNull();
       expect(el.querySelector('[data-ref="header"]')).not.toBeNull();
       expect(el.querySelector('app-error-msg')).toBeNull();
       expect(el.querySelector('[data-ref="statistics-card"]')).not.toBeNull();
