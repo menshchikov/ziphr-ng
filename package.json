@@ -1,6 +1,6 @@
 {
   "name": "ziphr-ng",
-  "version": "1.10.2-ng17.0",
+  "version": "1.10.3-ng17.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --watch",
@@ -54,6 +54,6 @@
     "karma-coverage": "~2.2.1",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "5.2.2"
+    "typescript": "5.6.3"
   }
 }
