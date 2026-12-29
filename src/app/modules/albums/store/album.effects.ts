@@ -1,9 +1,15 @@
-import { Injectable, inject } from '@angular/core';
+import {Injectable, inject} from '@angular/core';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
+import {concatLatestFrom} from '@ngrx/operators';
 import {
-  Actions,
-  createEffect,
-  ofType, concatLatestFrom
-} from '@ngrx/effects';
+  catchError,
+  debounceTime,
+  map,
+  of,
+  switchMap,
+} from "rxjs";
+import {ActivatedRoute, Router} from "@angular/router";
+import {Store} from "@ngrx/store";
 import {
   getAlbum,
   init,
@@ -15,42 +21,22 @@ import {
   getPhotos,
   GetPhotosType,
   setPhotos,
-  GetAlbumType, setError,
+  GetAlbumType,
+  setError,
 } from "./album.actions";
-import {
-  DataService,
-} from "../../../services/data.service";
-import {
-  catchError,
-  debounceTime,
-  map,
-  of,
-  switchMap,
-} from "rxjs";
-import {
-  ActivatedRoute,
-  Router
-} from "@angular/router";
-import {
-  Store
-} from "@ngrx/store";
-import {
-  ALBUM_PHOTOS_PAGE_SIZE,
-  initialState,
-} from "./album.reducer";
-import {
-  selectRouteParams,
-} from "../../../store/app.selector";
+import {DataService,} from "../../../services/data.service";
+import {ALBUM_PHOTOS_PAGE_SIZE, initialState,} from "./album.reducer";
+import {selectRouteParams,} from "../../../store/app.selector";
 import {GetCollectionParams} from "../../../model/getCollectionFilter";
 
 @Injectable()
 export class albumEffects {
 
-    private readonly actions$=inject(Actions);
-    private readonly dataService=inject(DataService);
-    private readonly activatedRoute=inject(ActivatedRoute);
-    private readonly router=inject(Router);
-    private readonly store$=inject(Store);
+  private readonly actions$ = inject(Actions);
+  private readonly dataService = inject(DataService);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly store$ = inject(Store);
 
   $init = createEffect(() => {
     return this.actions$.pipe(
@@ -63,7 +49,7 @@ export class albumEffects {
         const albumId = parseInt(albumIdStr, 10);
 
         const getCollectionParams = this.dataService.parseQueryParamsToCollectionParams(params);
-        if(!getCollectionParams?.filters?.length) {
+        if (!getCollectionParams?.filters?.length) {
           getCollectionParams.filters = [
             initialState.photosFilter,
             // { fieldName: 'albumId', expression: albumIdStr, operator: 'eq' }
@@ -82,21 +68,21 @@ export class albumEffects {
           });
 
         return [
-            initStateFromQueryParams({ getCollectionParams }),
-            getAlbum({ albumId }),
-            getPhotos({getCollectionParams})
-          ];
+          initStateFromQueryParams({getCollectionParams}),
+          getAlbum({albumId}),
+          getPhotos({getCollectionParams})
+        ];
       })
     );
   });
 
-  $getAlbum = createEffect(() =>{
+  $getAlbum = createEffect(() => {
     return this.actions$.pipe(
       ofType(getAlbum.type),
       switchMap((action: GetAlbumType) => {
         return this.dataService.getAlbum(action.albumId).pipe(
-          map((album) => setAlbum({ album })),
-          catchError(err => of(setError({  error: err })))
+          map((album) => setAlbum({album})),
+          catchError(err => of(setError({error: err})))
         )
       })
     )
@@ -112,7 +98,7 @@ export class albumEffects {
           pageNumber: 0,
           filters: [action.filter]
         }
-        return getPhotos({ getCollectionParams });
+        return getPhotos({getCollectionParams});
       })
     );
   });
@@ -120,22 +106,22 @@ export class albumEffects {
   $setPageNum = createEffect(() => {
     return this.actions$.pipe(
       ofType(setPageNum.type),
-      map(({ pageNum }) => {
+      map(({pageNum}) => {
         const params = this.activatedRoute.snapshot.queryParams;
-        const getCollectionParams= this.dataService.parseQueryParamsToCollectionParams(params);
+        const getCollectionParams = this.dataService.parseQueryParamsToCollectionParams(params);
         getCollectionParams.pageNumber = pageNum;
         return getPhotos({getCollectionParams})
       })
     );
   });
 
-  $getPhotos = createEffect(() =>{
+  $getPhotos = createEffect(() => {
     return this.actions$.pipe(
       ofType(getPhotos.type),
       switchMap((action: GetPhotosType) => {
         return this.dataService.getPhotos({...action.getCollectionParams}).pipe(
-          map((collection) => setPhotos({ photos:collection })),
-          catchError(err => of(setError({ error: err })))
+          map((collection) => setPhotos({photos: collection})),
+          catchError(err => of(setError({error: err})))
         )
       })
     )
