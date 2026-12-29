@@ -32,7 +32,7 @@ export class DataService {
     const url = 'https://jsonplaceholder.typicode.com/posts/';
     return this.httpClient.get<Post[]>(url).pipe(
       delay(500),
-      map((posts:Post[]) => {
+      map((posts: Post[]) => {
         return this.filterAndSliceCollection(posts, params);
       })
     );
@@ -49,7 +49,7 @@ export class DataService {
     const url = 'https://jsonplaceholder.typicode.com/albums/';
     return this.httpClient.get<Album[]>(url).pipe(
       delay(500),
-      map((albums:Album[]) => {
+      map((albums: Album[]) => {
         return this.filterAndSliceCollection(albums, params);
       })
     );
@@ -63,14 +63,14 @@ export class DataService {
     ])
       .pipe(
         delay(500),
-        map(([albumsCollection, photosCollection]:[Collection<Album>,Collection<Photo>]) => {
-          const collection:Collection<Album> = this.filterAndSliceCollection(albumsCollection.items, params);
+        map(([albumsCollection, photosCollection]: [Collection<Album>, Collection<Photo>]) => {
+          const collection: Collection<Album> = this.filterAndSliceCollection(albumsCollection.items, params);
           return {
             count: collection.count,
-            items: collection.items.map((a:Album) => {
+            items: collection.items.map((a: Album) => {
               return {
                 ...a,
-                photos: photosCollection ? photosCollection.items.filter((p:Photo) => p.albumId === a.id).slice(0, 4): [] // todo move to params
+                photos: photosCollection ? photosCollection.items.filter((p: Photo) => p.albumId === a.id).slice(0, 4) : [] // todo move to params
               } as AlbumWithPhotos;
             })
           };
@@ -87,7 +87,7 @@ export class DataService {
     const url = 'https://jsonplaceholder.typicode.com/photos/';
     return this.httpClient.get<Photo[]>(url).pipe(
       delay(500),
-      map((photos:Photo[]) => {
+      map((photos: Photo[]) => {
         return this.filterAndSliceCollection(photos, params);
       })
     );

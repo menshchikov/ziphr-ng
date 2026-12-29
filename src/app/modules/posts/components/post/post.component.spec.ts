@@ -1,6 +1,4 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {RouterTestingModule} from "@angular/router/testing";
-import {HttpClientTestingModule} from "@angular/common/http/testing";
 import {HttpClient, HttpHandler} from "@angular/common/http";
 import {PostComponent} from './post.component';
 import {DataService} from "../../../../services/data.service";
@@ -11,10 +9,9 @@ describe('PostComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterTestingModule, PostComponent],
+      imports: [PostComponent],
       providers: [
         DataService,
-        HttpClientTestingModule,
         HttpClient,
         HttpHandler,
       ]

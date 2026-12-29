@@ -1,8 +1,8 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
-import {RouterTestingModule} from "@angular/router/testing";
-import {HttpClientTestingModule} from "@angular/common/http/testing";
+import {provideHttpClientTesting} from "@angular/common/http/testing";
 import {UserComponent} from './user.component';
 import {DataService} from "../../../../services/data.service";
+import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
 
 describe('UserComponent', () => {
   let component: UserComponent;
@@ -10,13 +10,11 @@ describe('UserComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule,
-        HttpClientTestingModule,
-        UserComponent
-      ],
+      imports: [UserComponent],
       providers: [
-        DataService
+        DataService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClientTesting()
       ]
     })
       .compileComponents();
